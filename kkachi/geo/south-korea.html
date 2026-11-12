@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kkachi — South Korea Map Quiz</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="geo.css" />
+</head>
+<body>
+
+  <div class="vert-rule"></div>
+
+  <header>
+    <a class="logo-hangul" href="../index.html">까치</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep">→</span>
+      <a href="maps.html">Map Quiz</a>
+      <span class="sep">→</span>
+      <span class="current">South Korea</span>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <h1 class="page-title">South Korea <em>Map Quiz</em></h1>
+    <p class="page-sub">대한민국 · 9 provinces, with the 8 metropolitan cities as a hard mode</p>
+  </div>
+
+  <section class="section">
+    <div id="quiz" data-quiz="south-korea"><noscript>This quiz needs JavaScript.</noscript></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Notes</div>
+    <p class="note">
+      In the provinces round, each metropolitan city is folded into the province that surrounds it or that it was carved from:
+      Seoul and Incheon into 경기도, Daejeon and Sejong into 충청남도, Gwangju into 전라남도, Daegu into 경상북도, and Busan and
+      Ulsan into 경상남도. The <b>+ Cities</b> difficulty splits them back out. Names use the current official forms
+      (강원특별자치도 since 2023, 전북특별자치도 since 2024); the older and short forms such as 전라북도 or 전북 are also accepted
+      when typing. Seoul has no standard hanja. Boundaries are simplified for the web.
+    </p>
+  </section>
+
+  <footer>
+    <p>까치 · ravencaller213.github.io/kkachi · Boundaries: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (public domain)</p>
+    <span class="footer-hangul">지도</span>
+  </footer>
+
+  <script src="data/south-korea.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

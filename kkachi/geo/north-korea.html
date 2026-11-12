@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kkachi — North Korea Map Quiz</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="geo.css" />
+</head>
+<body>
+
+  <div class="vert-rule"></div>
+
+  <header>
+    <a class="logo-hangul" href="../index.html">까치</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep">→</span>
+      <a href="maps.html">Map Quiz</a>
+      <span class="sep">→</span>
+      <span class="current">North Korea</span>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <h1 class="page-title">North Korea <em>Map Quiz</em></h1>
+    <p class="page-sub">조선민주주의인민공화국 · 9 provinces plus Pyongyang and Rason</p>
+  </div>
+
+  <section class="section">
+    <div id="quiz" data-quiz="north-korea"><noscript>This quiz needs JavaScript.</noscript></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Notes</div>
+    <p class="note">
+      Names follow North Korean orthography, which does not apply the initial-sound rule: 량강도 rather than the southern
+      양강도, and 라선 rather than 나선. The southern spellings are also accepted when typing. Pyongyang and Rason are
+      directly governed cities, shown alongside the nine provinces. Boundaries are simplified for the web.
+    </p>
+  </section>
+
+  <footer>
+    <p>까치 · ravencaller213.github.io/kkachi · Boundaries: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (public domain)</p>
+    <span class="footer-hangul">지도</span>
+  </footer>
+
+  <script src="data/north-korea.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

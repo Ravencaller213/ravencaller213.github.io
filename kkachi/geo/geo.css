@@ -1,0 +1,236 @@
+/* Kkachi — geography pages (hub + map quizzes). Tokens match the rest of the site. */
+:root {
+  --bg:        #0d0d0f;
+  --surface:   #13131a;
+  --surface-2: #1a1a24;
+  --border:    #2a2a38;
+  --accent:    #c9a84c;
+  --accent-dim:#7a6230;
+  --text:      #e8e4d9;
+  --muted:     #7a7870;
+  --ok:        #6fbf8b;
+  --bad:       #d9695f;
+  --region:    #20202e;
+  --region-line:#66668a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.vert-rule { position: fixed; top: 0; bottom: 0; left: 3.5rem; width: 1px; background: var(--border); z-index: 1; }
+
+header {
+  position: relative; z-index: 2;
+  padding: 2rem 6rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.logo-hangul {
+  white-space: nowrap; font-family: 'Noto Serif KR', serif; font-size: 2rem; font-weight: 700;
+  color: var(--accent); text-decoration: none; text-shadow: 0 0 40px rgba(201,168,76,0.2);
+}
+.breadcrumb {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+}
+.breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--accent); }
+.breadcrumb .sep { color: var(--border); }
+.breadcrumb .current { color: var(--accent-dim); }
+
+.page-hero { position: relative; z-index: 2; padding: 2.5rem 6rem 1.5rem; border-bottom: 1px solid var(--border); }
+.page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; }
+.page-title em { font-style: italic; color: var(--accent); }
+.page-sub {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 0.7rem; font-weight: 300;
+  color: var(--muted); letter-spacing: 0.15em; margin-top: 0.5rem;
+}
+
+.section { position: relative; z-index: 2; padding: 2.5rem 6rem 1.5rem; }
+.section-label {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--accent-dim); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+footer {
+  position: relative; z-index: 2; padding: 2rem 6rem; border-top: 1px solid var(--border);
+  margin-top: 3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+footer p { font-family: 'Noto Sans KR', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--muted); }
+footer p a { color: var(--accent-dim); }
+.footer-hangul { font-family: 'Noto Serif KR', serif; font-size: 1rem; color: var(--border); }
+
+/* ---------- hub cards (same look as the Kkachi home cards) ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); padding: 2.5rem 2rem 2rem;
+  text-decoration: none; color: inherit; position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s; display: block; min-height: 220px;
+}
+.card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover, .card:focus-visible { border-color: var(--accent-dim); transform: translateY(-3px); }
+.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card-icon { font-family: 'Noto Serif KR', serif; font-size: 2.5rem; color: var(--accent); margin-bottom: 1.5rem; display: block; }
+.card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 0.75rem; }
+.card-desc { font-family: 'Noto Sans KR', sans-serif; font-size: 0.75rem; font-weight: 300; color: var(--muted); line-height: 1.7; }
+.card-count { font-family: 'Noto Sans KR', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--accent-dim); margin-top: 1rem; }
+.card-arrow { position: absolute; bottom: 1.5rem; right: 1.75rem; font-size: 1.1rem; color: var(--accent-dim); transition: color 0.3s, transform 0.3s; }
+.card:hover .card-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+.note {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 0.7rem; font-weight: 300; color: var(--muted);
+  line-height: 1.9; letter-spacing: 0.03em; max-width: 60rem;
+}
+
+/* ---------- quiz layout ---------- */
+.quiz {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  grid-template-areas: "map status" "map controls";
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+.q-map { grid-area: map; }
+.q-status { grid-area: status; }
+.q-controls { grid-area: controls; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem 1.4rem; }
+
+.map-wrap { position: relative; background: #0a0a0d; border: 1px solid var(--border); }
+.map-wrap svg { display: block; width: 100%; height: auto; max-height: 78vh; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map-wrap svg.panning { cursor: grabbing; }
+
+.ctx { fill: #14141c; stroke: #262634; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.region {
+  fill: var(--region); stroke: var(--region-line); stroke-width: 1; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; cursor: inherit; transition: fill 0.15s;
+  outline: none;
+}
+.region:focus-visible { stroke: var(--accent); stroke-width: 2.5; }
+.map-wrap svg.clickable .region { cursor: pointer; }
+.map-wrap svg.clickable .region:hover { fill: rgba(201,168,76,0.28); }
+.region.is-target { fill: rgba(201,168,76,0.42); stroke: var(--accent); stroke-width: 2; }
+.region.is-correct { fill: rgba(111,191,139,0.55); stroke: var(--ok); stroke-width: 2; }
+.region.is-wrong { fill: rgba(217,105,95,0.55); stroke: var(--bad); stroke-width: 2; }
+.region.is-selected { fill: rgba(201,168,76,0.36); stroke: var(--accent); stroke-width: 2; }
+
+.lbl {
+  fill: var(--text); text-anchor: middle; dominant-baseline: central; pointer-events: none;
+  font-family: 'Noto Sans KR', 'Cormorant Garamond', sans-serif; font-weight: 400;
+  paint-order: stroke; stroke: rgba(10,10,13,0.92); stroke-linejoin: round;
+}
+.lbl.hanja { font-family: 'Noto Serif KR', serif; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .region.is-target.pulse { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { fill: rgba(201,168,76,0.22); } }
+}
+
+.zoom { position: absolute; bottom: 0.6rem; right: 0.6rem; display: flex; flex-direction: column; gap: 4px; }
+.zoom button, .btn {
+  font-family: 'Noto Sans KR', sans-serif; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.zoom button { width: 2rem; height: 2rem; font-size: 1rem; line-height: 1; }
+.zoom button:hover, .zoom button:focus-visible, .btn:hover, .btn:focus-visible { border-color: var(--accent-dim); color: var(--accent); outline: none; }
+.map-hint { font-family: 'Noto Sans KR', sans-serif; font-size: 0.6rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.5rem; }
+
+/* status panel */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+.stat { border-left: 1px solid var(--border); padding-left: 0.7rem; }
+.stat:first-child { border-left: none; padding-left: 0; }
+.stat .k { font-family: 'Noto Sans KR', sans-serif; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.stat .v { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+.timer { height: 3px; background: var(--border); margin-bottom: 1rem; overflow: hidden; visibility: hidden; }
+.timer.on { visibility: visible; }
+.timer i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; }
+.timer.low i { background: var(--bad); }
+
+.prompt-eyebrow { font-family: 'Noto Sans KR', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent-dim); }
+.prompt-main { font-family: 'Noto Serif KR', 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0.35rem 0 0.2rem; line-height: 1.25; min-height: 2.6rem; }
+.prompt-main.en { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+.prompt-sub { font-family: 'Noto Sans KR', sans-serif; font-size: 0.7rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+.feedback { font-family: 'Noto Sans KR', sans-serif; font-size: 0.75rem; line-height: 1.7; margin-top: 0.9rem; min-height: 2.6rem; font-weight: 300; }
+.feedback b { font-weight: 400; }
+.feedback.ok b.lead { color: var(--ok); }
+.feedback.bad b.lead { color: var(--bad); }
+
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.9rem; align-items: center; }
+.btn { padding: 0.55rem 1rem; font-size: 0.7rem; letter-spacing: 0.08em; }
+.btn.primary { border-color: var(--accent-dim); color: var(--accent); }
+.btn[disabled] { opacity: 0.4; cursor: default; }
+.btn[hidden], [hidden] { display: none !important; }
+
+.answer-input {
+  flex: 1; min-width: 10rem; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem; font-family: 'Noto Sans KR', sans-serif; font-size: 0.85rem;
+}
+.answer-input:focus { outline: none; border-color: var(--accent-dim); }
+
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem; margin-top: 0.9rem; }
+.choices .btn { text-align: left; font-size: 0.72rem; }
+.choices .btn.is-correct { border-color: var(--ok); color: var(--ok); }
+.choices .btn.is-wrong { border-color: var(--bad); color: var(--bad); }
+
+/* controls */
+.ctl { margin-bottom: 1.1rem; }
+.ctl:last-child { margin-bottom: 0; }
+.ctl-label { font-family: 'Noto Sans KR', sans-serif; font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem; }
+.seg { display: flex; flex-wrap: wrap; }
+.seg button {
+  font-family: 'Noto Sans KR', sans-serif; font-size: 0.72rem; letter-spacing: 0.05em; padding: 0.5rem 0.9rem;
+  background: transparent; color: var(--muted); border: 1px solid var(--border); margin-left: -1px; cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.seg button:first-child { margin-left: 0; }
+.seg button:hover, .seg button:focus-visible { color: var(--text); outline: none; border-color: var(--accent-dim); position: relative; }
+.seg button[aria-pressed="true"] { background: rgba(201,168,76,0.12); color: var(--accent); border-color: var(--accent-dim); position: relative; }
+.seg .ko { font-family: 'Noto Serif KR', serif; }
+
+/* results */
+.results h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.6rem; }
+.results h2 em { color: var(--accent); }
+.results .big { font-size: 2.6rem; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; margin: 0.3rem 0; }
+.missed { list-style: none; margin-top: 0.8rem; max-height: 14rem; overflow: auto; border-top: 1px solid var(--border); }
+.missed li { font-family: 'Noto Sans KR', sans-serif; font-size: 0.72rem; font-weight: 300; padding: 0.45rem 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+.missed .hz { font-family: 'Noto Serif KR', serif; color: var(--muted); }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .quiz { grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "map" "controls"; }
+  .map-wrap svg { max-height: 70vh; }
+}
+@media (max-width: 700px) {
+  header, .page-hero, .section, footer { padding-left: 5rem; padding-right: 1.5rem; }
+  .vert-rule { left: 2rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 0.8rem; }
+  .stat:nth-child(3) { border-left: none; padding-left: 0; }
+}
