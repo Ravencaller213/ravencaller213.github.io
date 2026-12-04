@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athruvel &mdash; Taadel</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:         #0c0d11;
+      --surface:    #13151c;
+      --surface-hi: #191c26;
+      --border:     #272b38;
+      --accent:     #d9a65a;
+      --accent-dim: #8a6a38;
+      --verdigris:  #7fbfae;
+      --text:       #e6e1d6;
+      --muted:      #8f8a7c;
+      --eochair:    #8d7cd6;
+      --rionach:    #c4566a;
+      --gheinir:    #6fae6b;
+      --chasanu:    #a8a39a;
+      --malakar:    #6e93c9;
+      --zaavon:     #e0803a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Spectral', Georgia, serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 0%,  rgba(217,166,90,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 100%, rgba(127,191,174,0.05) 0%, transparent 70%);
+    }
+
+    .vert-rule {
+      position: fixed;
+      top: 0; bottom: 0; left: 3.5rem;
+      width: 1px;
+      background: var(--border);
+      z-index: 1;
+    }
+
+    .site-crumb, header, main, footer {
+      position: relative;
+      z-index: 2;
+      padding-left: 6rem;
+      padding-right: 3rem;
+      max-width: 62rem;
+    }
+
+    .site-crumb {
+      padding-top: 1.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .site-crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .site-crumb a:hover, .site-crumb a:focus-visible { color: var(--accent); }
+    .site-crumb .sep { color: var(--border); margin: 0 0.6rem; }
+
+    /* ── header ── */
+    header { padding-top: 3rem; padding-bottom: 2rem; }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .sub {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .lede {
+      margin-top: 1.6rem;
+      max-width: 40rem;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .flourish {
+      height: 1px;
+      margin-top: 2.2rem;
+      background: linear-gradient(90deg, var(--accent-dim), var(--border) 60%, transparent);
+    }
+
+    /* ── sections ── */
+    main { padding-bottom: 3rem; }
+    section { padding-top: 3rem; scroll-margin-top: 1rem; }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    h2 .num {
+      color: var(--accent-dim);
+      font-weight: 300;
+      margin-right: 0.6rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 1.8rem 0 0.4rem;
+      color: var(--accent);
+    }
+    p { margin-top: 0.9rem; max-width: 42rem; }
+    p:first-of-type { margin-top: 0.6rem; }
+    strong { font-weight: 500; color: #f3eee2; }
+    a { color: var(--verdigris); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+
+    ul.plain { margin-top: 0.8rem; padding-left: 1.3rem; max-width: 42rem; }
+    ul.plain li { margin-top: 0.4rem; }
+    ul.plain li::marker { color: var(--accent-dim); }
+
+    /* ── cards ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--card-accent, var(--accent-dim));
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem 1.2rem;
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    a.card:hover, a.card:focus-visible {
+      background: var(--surface-hi);
+      border-color: var(--card-accent, var(--accent));
+      transform: translateY(-3px);
+      color: inherit;
+    }
+    .card h3 { margin: 0; color: var(--text); font-size: 1.45rem; line-height: 1.2; }
+    .card .epithet {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--card-accent, var(--accent));
+    }
+    .card .pron {
+      display: inline-block;
+      margin-top: 0.15rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .card p { margin-top: 0.7rem; font-size: 0.97rem; line-height: 1.6; }
+    .card .go {
+      margin-top: 0.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent));
+    }
+    .card ul { margin: 0.7rem 0 0 1.1rem; font-size: 0.95rem; line-height: 1.55; }
+    .card ul li { margin-top: 0.2rem; }
+    .card ul li::marker { color: var(--accent-dim); }
+    .card .kv { margin-top: 0.7rem; font-size: 0.93rem; line-height: 1.55; }
+    .card .kv b { font-weight: 500; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-top: 0.5rem; }
+
+    .c-eochair { --card-accent: var(--eochair); }
+    .c-rionach { --card-accent: var(--rionach); }
+    .c-gheinir { --card-accent: var(--gheinir); }
+    .c-chasanu { --card-accent: var(--chasanu); }
+    .c-malakar { --card-accent: var(--malakar); }
+    .c-zaavon  { --card-accent: var(--zaavon); }
+
+    /* ── stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+      gap: 1px;
+      margin-top: 1.4rem;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stat { background: var(--surface); padding: 0.9rem 1rem; }
+    .stat .v { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.15; color: var(--text); }
+    .stat .l { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.15rem; }
+
+    /* ── tables ── */
+    .table-wrap { overflow-x: auto; margin-top: 1.2rem; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; min-width: 34rem; }
+    th, td { text-align: left; padding: 0.7rem 0.95rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    td:first-child { color: #f3eee2; font-weight: 400; white-space: nowrap; }
+    .table-wrap.wrap-first td:first-child { white-space: normal; }
+
+    /* ── callouts & misc ── */
+    .note {
+      margin-top: 1.6rem;
+      max-width: 42rem;
+      padding: 0.9rem 1.2rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--verdigris);
+      border-radius: 6px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .note .label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--verdigris);
+      margin-bottom: 0.2rem;
+    }
+    .note p { margin-top: 0.4rem; }
+    .note p:first-of-type { margin-top: 0; }
+    blockquote {
+      margin-top: 1.2rem;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--accent-dim);
+      font-style: italic;
+      font-size: 1.1rem;
+      max-width: 36rem;
+    }
+    blockquote cite { display: block; margin-top: 0.3rem; font-size: 0.85rem; font-style: normal; color: var(--muted); }
+
+    .toc {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover, .toc a:focus-visible { color: var(--accent); }
+
+    svg.map { width: 100%; max-width: 40rem; height: auto; margin-top: 1.4rem; display: block; }
+    svg.map text { font-family: 'Cormorant Garamond', serif; fill: var(--text); }
+    .caption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+    /* ── footer ── */
+    footer { padding-top: 2.5rem; padding-bottom: 4rem; }
+    footer .rule { height: 1px; background: var(--border); margin-bottom: 1.4rem; }
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    footer nav a { color: var(--muted); text-decoration: none; }
+    footer nav a:hover, footer nav a:focus-visible { color: var(--accent); }
+    footer nav a[aria-current="page"] { color: var(--accent); }
+    footer small { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.82rem; font-style: italic; }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 700px) {
+      .site-crumb, header, main, footer { padding-left: 5rem; padding-right: 1.5rem; }
+      .vert-rule { left: 2rem; }
+      body { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Breadcrumb nav panel -->
+  <div class="vert-rule"></div>
+
+  <div class="site-crumb">
+    <a href="/index.html">&larr; ravencaller</a><span class="sep">/</span><a href="/dh/athruvel.html">Athruvel</a>
+  </div>
+
+<!-- header -->
+  <header>
+    <p class="eyebrow">Capital of the Taadeli Dominion</p>
+    <h1>Taadel</h1>
+    <p class="sub"><i>ta&rsquo;adol</i> &mdash; &ldquo;things being in harmony&rdquo; &middot; The City of Harmony</p>
+    <p class="lede">A metropolis at the crossroads of the continent&rsquo;s four major trade routes. Nothing of consequence moves across the continent without passing near or through it.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#glance">At a Glance</a>
+      <a href="#plaza">The Plaza Verdant</a>
+      <a href="#districts">Districts</a>
+      <a href="#entry">Entering the City</a>
+      <a href="#council">The Council</a>
+      <a href="#countdown">The Countdown</a>
+      <a href="#trade">Trade</a>
+    </nav>
+    <div class="flourish"></div>
+  </header>
+
+<!-- content -->
+  <main>
+    <section id="glance">
+      <h2><span class="num">I</span>At a Glance</h2>
+      <div class="stats">
+        <div class="stat"><div class="v">~150,000</div><div class="l">permanent residents</div></div>
+        <div class="stat"><div class="v">36 miles</div><div class="l">across (a day&rsquo;s leisurely walk)</div></div>
+        <div class="stat"><div class="v">+25&ndash;50k</div><div class="l">during festivals</div></div>
+        <div class="stat"><div class="v">4</div><div class="l">major trade corridors</div></div>
+        <div class="stat"><div class="v">6</div><div class="l">ministries</div></div>
+        <div class="stat"><div class="v">5 years</div><div class="l">until the transition</div></div>
+      </div>
+      <p>Taadel stands in temperate grassland dotted with small woodlots, which supply timber and grazing land and feed the city&rsquo;s large transient population. Its permanent population is thin for its size, so neighborhoods are separated by gardens, warehouses, and deliberately undeveloped land. Housing is plentiful, and the Council&rsquo;s policy is to keep slums from forming.</p>
+
+      <h3>How it came to be</h3>
+      <p><strong>Fifteen years ago</strong>, Taadel was in crisis. The old regime extracted wealth ruthlessly, the streets were lawless, talented people were fleeing, and violence and extortion disrupted trade. A bard named <strong>Ariah Azad</strong> led a coup that overthrew that brutal, corrupt order. It succeeded relatively bloodlessly: the regime collapsed when the people chose her over it.</p>
+      <p>In its place stands a Council of six ministries, each headed by one of her original companions, designed to spread power out so that no single authority can repeat the old corruption. The city has been stable and prosperous since.</p>
+    </section>
+
+    <section id="plaza">
+      <h2><span class="num">II</span>The Plaza Verdant</h2>
+      <p>The city&rsquo;s heart: a market, a gathering ground, and a sacred space at once. It sits at the exact center of the original four-way crossroads. Six great roads radiate out from it, one for each cardinal direction plus the northeast and northwest.</p>
+      <p>At the dead center, a <strong>three-tiered fountain</strong> runs constantly with no practical purpose. It is a symbol of the flow of trade, life, and constant change. Travelers toss in coins and offerings, and the accumulated wealth is periodically collected and redistributed to the city&rsquo;s poorest districts.</p>
+
+      <h3>The six shrines</h3>
+      <p>Around the plaza&rsquo;s edge stand six substantial shrines, one for each divine face, with room for worshippers to pray and leave offerings without blocking foot traffic. Master artisans carved their statues fifteen years ago to commemorate the Council&rsquo;s founding. See <a href="/dh/athruvel/pages/cosmology.html#faces">the six faces</a> for more on each.</p>
+      <div class="table-wrap wrap-first">
+        <table>
+          <thead><tr><th>Shrine</th><th>Face</th><th>What it&rsquo;s like</th><th>Who prays here</th></tr></thead>
+          <tbody>
+            <tr><td>The Threshold</td><td>An Eochair</td><td>Dark stone with a threshold-like entrance; the interior is lit by magical orbs.</td><td>Travelers, people at life transitions, seekers of hidden knowledge.</td></tr>
+            <tr><td>The War Stone</td><td>An R&iacute;onach</td><td>Militant in style, with weapons displayed in honor and open space for witnessing.</td><td>Soldiers, nobles, people facing conflict.</td></tr>
+            <tr><td>The Life Spiral</td><td>An Gheinir</td><td>Organic architecture with an integrated garden and a prominent maiden, mother, and crone statue.</td><td>Farmers, expectant mothers, those celebrating a harvest or a birth.</td></tr>
+            <tr><td>The Broken Altar</td><td>Chasanu</td><td>Modest, worn stone that stresses endurance. Pilgrims often leave tokens of their suffering.</td><td>The suffering, penitents, those seeking meaning in hardship.</td></tr>
+            <tr><td>The Seat of Law</td><td>Malakar</td><td>Formal, geometric, and elevated, with a judicial air; order and hierarchy are built into its design.</td><td>Merchants, administrators, those seeking contracts or oaths.</td></tr>
+            <tr><td>The Covenant Fire</td><td>Zaavon</td><td>Flame imagery, with pacts and agreements inscribed on the surrounding walls. Intense and demanding.</td><td>Those making binding agreements, oath-keepers, mercenaries and soldiers.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The market ring</h3>
+      <p>Between the shrines and the roads lies an open-air market that is never quiet. Established stalls hold permanent positions, often run by families who have worked the same spot for generations. About a quarter of the space is kept empty for traveling merchants to rent by the day or week.</p>
+
+      <h3>A plaza that grows</h3>
+      <p>The plaza is a <strong>permanent magical space</strong> maintained by the city&rsquo;s mage council. When a festival, trade fair, or pilgrimage fills it, it expands outward like a pocket demiplane, holding <strong>20,000 people or more</strong> without crowding. The roads and buildings around it never shift, and people don&rsquo;t notice when they cross into the expanded space. It keeps trade from bottlenecking and keeps any one shrine from being overwhelmed.</p>
+    </section>
+
+    <section id="districts">
+      <h2><span class="num">III</span>Districts</h2>
+      <div class="grid">
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The Merchant Ring</h3>
+          <p>A continuous strip just inside the outer walls: inns from luxury caravanserais to spartan dormitories, stables, warehouses, and trading houses. Caravans enter here, and goods are inventoried and taxed before moving further in. Always crowded with drovers, merchants, guards, and porters.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The Commercial District</h3>
+          <p>Where permanent traders work year-round: merchant palaces with ground-floor storefronts, craft quarters clustered by trade, secondary markets, guild halls, and powerful banking houses.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The Administrative District</h3>
+          <p>The <strong>Seat of the Council</strong>, a set of connected buildings housing all six ministries. It was deliberately made accessible: open courtyards, public notice boards, and set times when citizens can petition their ministers directly.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The Residential Districts</h3>
+          <p>Housing is stratified somewhat by wealth but not rigidly segregated.</p>
+          <ul>
+            <li><strong>The Old Quarters:</strong> pre-coup housing, mixed condition, slowly being renovated.</li>
+            <li><strong>The Garden Districts:</strong> newer, planned, with green space; popular with rising merchants and skilled workers.</li>
+            <li><strong>The Scholar&rsquo;s Heights:</strong> quiet and orderly; academics, wizards, and priests.</li>
+            <li><strong>The Maker&rsquo;s Ward:</strong> workshops built into homes; noisy, vibrant, productive.</li>
+          </ul>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The Military Quarter</h3>
+          <p>Barracks, training grounds, and armories for the city guard of roughly 2,000&ndash;3,000. Within about a day&rsquo;s ride of the city the guard can respond to calls for aid, the security guarantee behind the entry tax.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The Sacred Quarter</h3>
+          <p>Larger, more elaborate temples than the plaza shrines, one set for each face, with priests&rsquo; quarters, libraries of theology, and spaces for major rituals. This is where serious theological work happens. Open to visitors, pilgrims, and students; rivalry between the orders is real but stays scholarly.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>The University District</h3>
+          <p>An emerging university, founded within the last decade. It attracts scholars, mages, and ambitious young people from across the region. Not yet prestigious, but functional and growing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="entry">
+      <h2><span class="num">IV</span>Entering the City</h2>
+      <p>Everyone and everything passing through the gates is assessed an <strong>entry tax</strong>, scaled to purpose and cargo value. It is assessed by trained assessors in the Merchant Ring, collected in coin, barter goods, or trade vouchers, and recorded meticulously.</p>
+      <div class="table-wrap wrap-first">
+        <table>
+          <thead><tr><th>Who</th><th>What to expect</th></tr></thead>
+          <tbody>
+            <tr><td>Ordinary travelers</td><td>A small flat fee, roughly a day&rsquo;s labor (visiting family, shopping, pilgrimage).</td></tr>
+            <tr><td>Merchants buying at local markets</td><td>Minimal, to encourage local commerce.</td></tr>
+            <tr><td>Refugees and displaced people</td><td>Often waived or reduced at the gate officials&rsquo; discretion. Ariah&rsquo;s policy encourages this, though enforcement varies.</td></tr>
+            <tr><td>Merchant caravans</td><td>Assessed on the <strong>perceived value of the goods</strong> and the <strong>stated purpose</strong>. Raw materials (ore, timber, grain) pay least; finished goods (tools, fine cloth, ceramics) pay more; luxuries (gems, spices, rare goods) pay most.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Merchants are expected to declare honestly. Fraud that is discovered means confiscation and banishment.</p>
+    </section>
+
+    <section id="council">
+      <h2><span class="num">V</span>The Council</h2>
+      <p>Taadel is governed by Ariah Azad and her Council of six ministries. By design, each ministry is open to its citizens, and Ariah insisted on transparency as a foundation of the new system.</p>
+      <div class="table-wrap wrap-first">
+        <table>
+          <thead><tr><th>Ministry</th><th>Responsible for</th></tr></thead>
+          <tbody>
+            <tr><td>Internal Affairs &amp; Trade</td><td>City governance, tax assessment, economic policy, and trade regulation. Ariah Azad&rsquo;s domain.</td></tr>
+            <tr><td>Faith</td><td>Relations with the six religious orders, upkeep of the shrines, and settling religious disputes.</td></tr>
+            <tr><td>Magic</td><td>Licensing magical practitioners, maintaining the plaza&rsquo;s expansion enchantment, and overseeing arcane research.</td></tr>
+            <tr><td>Agriculture</td><td>Food production, the surrounding farmland, and the supply chain.</td></tr>
+            <tr><td>Defense</td><td>The city guard, fortifications, and military readiness.</td></tr>
+            <tr><td>Education, Intelligence &amp; Foreign Affairs</td><td>The city&rsquo;s schools, its intelligence networks, and diplomatic correspondence.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Ariah Azad</h3>
+      <p>Bard, diplomat, and Minister of Internal Affairs and Trade; the de facto leader of the Council, though she insists the position is collective. She appears to be in her forties or fifties, and her origins are obscure: some say she was born in Taadel under the old regime, others that she arrived as a merchant&rsquo;s daughter. She never discusses her past in detail.</p>
+      <p>She is known for a dry sense of humor, for walking the plaza among merchants and citizens, and for being accessible to petitioners who request an audience. She is rumored to sleep very little and work late into the night.</p>
+      <blockquote>&ldquo;A leader who will not step down becomes a tyrant. I will prove that power can be released.&rdquo;<cite>Ariah Azad, repeated publicly on more than one occasion</cite></blockquote>
+    </section>
+
+    <section id="countdown">
+      <h2><span class="num">VI</span>The Five-Year Countdown</h2>
+      <p>In <strong>five years</strong>, Ariah and her Council have promised to step down entirely. That promise is public, and the clock is already shaping politics.</p>
+      <ul class="plain">
+        <li>Each ministry will be filled by popular vote.</li>
+        <li>The six elected ministers will then choose one of themselves as <strong>Head of State</strong>.</li>
+        <li>Ariah will not run again and has said she will not campaign for or endorse her successors. Her companions will also step down, though they may seek other positions.</li>
+      </ul>
+      <p>The formal electoral rules are still being drafted by the Ministry of Education, Intelligence &amp; Foreign Affairs. Who can vote, how ballots are counted, whether officials can be recalled, and how corruption is prevented are all open and publicly debated, and everyone is pushing for rules that favor them.</p>
+
+      <h3>Who&rsquo;s jockeying for position</h3>
+      <p>Merchants, religious orders, reformers, and old-regime loyalists are all quietly maneuvering ahead of the transition. Here is how it is talked about in the taverns.</p>
+      <div class="grid">
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>Merchant Coalition</h3>
+          <p>Wealthy trading houses who want greater influence over economic policy, and a Head of State sympathetic to merchants, ideally one willing to cut taxes and regulation.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--eochair)">
+          <h3>Religious Coalition</h3>
+          <p>The six orders, long rivals, are reportedly coordinating to make sure their voices reach the government. Some call it liberation; others fear religious authority creeping into secular rule.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--verdigris)">
+          <h3>Reform Coalition</h3>
+          <p>Activists and intellectuals who think Ariah&rsquo;s system doesn&rsquo;t go far enough: more direct democracy, no Head of State at all, or a radical restructuring of the ministries.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--rionach)">
+          <h3>The Old Guard</h3>
+          <p>Scattered, disempowered remnants of the pre-coup regime who dream of restoring the old order. Open talk of restoration is politically toxic, so they choose their words carefully.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trade">
+      <h2><span class="num">VII</span>What Flows Through Taadel</h2>
+      <p>The entry tax pays for the city guard, roads, walls, and aqueducts, the plaza&rsquo;s magical upkeep, the ministries, and some public welfare, including a poorhouse, food distribution, and apprenticeships.</p>
+      <div class="grid">
+        <div class="card" style="--card-accent: var(--gheinir)">
+          <h3>From the East</h3>
+          <p>Exotic spices, rare plants, jungle hardwoods, furs, amber, gems, dyes and pigments, and small amounts of rare metals.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>From the South</h3>
+          <p>Salt, grain and dried foods, gemstones, leather, bone, horn, and nomadic textiles and crafts.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--malakar)">
+          <h3>From the West</h3>
+          <p>Timber, wool and sheep products, game, stone and slate, and local crafts and metalwork.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--chasanu)">
+          <h3>From the North</h3>
+          <p>The finest furs, amber, pine and spruce timber, and goods from northern peoples.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--zaavon)">
+          <h3>Taadel&rsquo;s Own Exports</h3>
+          <p>Tools, weapons, and armor; cloth and leather goods; grain and preserved foods; jewelry and fine metalwork; and services such as banking, warehousing, and information.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer -->
+  <footer>
+    <div class="rule"></div>
+    <nav aria-label="Athruvel pages">
+      <a href="/dh/athruvel.html">Athruvel</a>
+      <a href="/dh/athruvel/pages/cosmology.html">Cosmology</a>
+      <a href="/dh/athruvel/pages/major-civs.html">Major Civilizations</a>
+      <a href="/dh/athruvel/pages/taadel.html" aria-current="page">Taadel</a>
+    </nav>
+    <small>Player-facing. This is what your character would reasonably know. If something you want isn't covered, ask.</small>
+  </footer>
+
+</body>
+</html>

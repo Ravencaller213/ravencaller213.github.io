@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athruvel &mdash; Cosmology</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:         #0c0d11;
+      --surface:    #13151c;
+      --surface-hi: #191c26;
+      --border:     #272b38;
+      --accent:     #d9a65a;
+      --accent-dim: #8a6a38;
+      --verdigris:  #7fbfae;
+      --text:       #e6e1d6;
+      --muted:      #8f8a7c;
+      --eochair:    #8d7cd6;
+      --rionach:    #c4566a;
+      --gheinir:    #6fae6b;
+      --chasanu:    #a8a39a;
+      --malakar:    #6e93c9;
+      --zaavon:     #e0803a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Spectral', Georgia, serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 0%,  rgba(217,166,90,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 100%, rgba(127,191,174,0.05) 0%, transparent 70%);
+    }
+
+    .vert-rule {
+      position: fixed;
+      top: 0; bottom: 0; left: 3.5rem;
+      width: 1px;
+      background: var(--border);
+      z-index: 1;
+    }
+
+    .site-crumb, header, main, footer {
+      position: relative;
+      z-index: 2;
+      padding-left: 6rem;
+      padding-right: 3rem;
+      max-width: 62rem;
+    }
+
+    .site-crumb {
+      padding-top: 1.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .site-crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .site-crumb a:hover, .site-crumb a:focus-visible { color: var(--accent); }
+    .site-crumb .sep { color: var(--border); margin: 0 0.6rem; }
+
+    /* ── header ── */
+    header { padding-top: 3rem; padding-bottom: 2rem; }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .sub {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .lede {
+      margin-top: 1.6rem;
+      max-width: 40rem;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .flourish {
+      height: 1px;
+      margin-top: 2.2rem;
+      background: linear-gradient(90deg, var(--accent-dim), var(--border) 60%, transparent);
+    }
+
+    /* ── sections ── */
+    main { padding-bottom: 3rem; }
+    section { padding-top: 3rem; scroll-margin-top: 1rem; }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    h2 .num {
+      color: var(--accent-dim);
+      font-weight: 300;
+      margin-right: 0.6rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 1.8rem 0 0.4rem;
+      color: var(--accent);
+    }
+    p { margin-top: 0.9rem; max-width: 42rem; }
+    p:first-of-type { margin-top: 0.6rem; }
+    strong { font-weight: 500; color: #f3eee2; }
+    a { color: var(--verdigris); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+
+    ul.plain { margin-top: 0.8rem; padding-left: 1.3rem; max-width: 42rem; }
+    ul.plain li { margin-top: 0.4rem; }
+    ul.plain li::marker { color: var(--accent-dim); }
+
+    /* ── cards ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--card-accent, var(--accent-dim));
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem 1.2rem;
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    a.card:hover, a.card:focus-visible {
+      background: var(--surface-hi);
+      border-color: var(--card-accent, var(--accent));
+      transform: translateY(-3px);
+      color: inherit;
+    }
+    .card h3 { margin: 0; color: var(--text); font-size: 1.45rem; line-height: 1.2; }
+    .card .epithet {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--card-accent, var(--accent));
+    }
+    .card .pron {
+      display: inline-block;
+      margin-top: 0.15rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .card p { margin-top: 0.7rem; font-size: 0.97rem; line-height: 1.6; }
+    .card .go {
+      margin-top: 0.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent));
+    }
+    .card ul { margin: 0.7rem 0 0 1.1rem; font-size: 0.95rem; line-height: 1.55; }
+    .card ul li { margin-top: 0.2rem; }
+    .card ul li::marker { color: var(--accent-dim); }
+    .card .kv { margin-top: 0.7rem; font-size: 0.93rem; line-height: 1.55; }
+    .card .kv b { font-weight: 500; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-top: 0.5rem; }
+
+    .c-eochair { --card-accent: var(--eochair); }
+    .c-rionach { --card-accent: var(--rionach); }
+    .c-gheinir { --card-accent: var(--gheinir); }
+    .c-chasanu { --card-accent: var(--chasanu); }
+    .c-malakar { --card-accent: var(--malakar); }
+    .c-zaavon  { --card-accent: var(--zaavon); }
+
+    /* ── stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+      gap: 1px;
+      margin-top: 1.4rem;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stat { background: var(--surface); padding: 0.9rem 1rem; }
+    .stat .v { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.15; color: var(--text); }
+    .stat .l { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.15rem; }
+
+    /* ── tables ── */
+    .table-wrap { overflow-x: auto; margin-top: 1.2rem; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; min-width: 34rem; }
+    th, td { text-align: left; padding: 0.7rem 0.95rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    td:first-child { color: #f3eee2; font-weight: 400; white-space: nowrap; }
+    .table-wrap.wrap-first td:first-child { white-space: normal; }
+
+    /* ── callouts & misc ── */
+    .note {
+      margin-top: 1.6rem;
+      max-width: 42rem;
+      padding: 0.9rem 1.2rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--verdigris);
+      border-radius: 6px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .note .label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--verdigris);
+      margin-bottom: 0.2rem;
+    }
+    .note p { margin-top: 0.4rem; }
+    .note p:first-of-type { margin-top: 0; }
+    blockquote {
+      margin-top: 1.2rem;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--accent-dim);
+      font-style: italic;
+      font-size: 1.1rem;
+      max-width: 36rem;
+    }
+    blockquote cite { display: block; margin-top: 0.3rem; font-size: 0.85rem; font-style: normal; color: var(--muted); }
+
+    .toc {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover, .toc a:focus-visible { color: var(--accent); }
+
+    svg.map { width: 100%; max-width: 40rem; height: auto; margin-top: 1.4rem; display: block; }
+    svg.map text { font-family: 'Cormorant Garamond', serif; fill: var(--text); }
+    .caption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+    /* ── footer ── */
+    footer { padding-top: 2.5rem; padding-bottom: 4rem; }
+    footer .rule { height: 1px; background: var(--border); margin-bottom: 1.4rem; }
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    footer nav a { color: var(--muted); text-decoration: none; }
+    footer nav a:hover, footer nav a:focus-visible { color: var(--accent); }
+    footer nav a[aria-current="page"] { color: var(--accent); }
+    footer small { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.82rem; font-style: italic; }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 700px) {
+      .site-crumb, header, main, footer { padding-left: 5rem; padding-right: 1.5rem; }
+      .vert-rule { left: 2rem; }
+      body { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Breadcrumb nav panel -->
+  <div class="vert-rule"></div>
+
+  <div class="site-crumb">
+    <a href="/index.html">&larr; ravencaller</a><span class="sep">/</span><a href="/dh/athruvel.html">Athruvel</a>
+  </div>
+
+<!-- header -->
+  <header>
+    <p class="eyebrow">Athruvel &middot; Faith &amp; Magic</p>
+    <h1>Cosmology</h1>
+    <p class="lede">Common folk across the continent worship six divine faces. Most people are devoted to one.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#faces">The Six Faces</a>
+      <a href="#worship">How People Worship</a>
+      <a href="#magic">Magic</a>
+      <a href="#say-it">Pronunciation</a>
+    </nav>
+    <div class="flourish"></div>
+  </header>
+
+<!-- content -->
+  <main>
+    <section id="faces">
+      <h2><span class="num">I</span>The Six Faces</h2>
+      <div class="grid">
+        <div class="card c-eochair">
+          <h3>An Eochair</h3>
+          <div class="epithet">the Key to Darkness</div>
+          <span class="pron">AHN OH-khir</span>
+          <p>Liminal spaces, crossroads, thresholds, hidden knowledge. The face met at the edges of things: death, initiation, the moment before a choice.</p>
+        </div>
+        <div class="card c-rionach">
+          <h3>An R&iacute;onach</h3>
+          <div class="epithet">the Phantom Queen</div>
+          <span class="pron">AHN REE-un-ukh</span>
+          <p>Fate, sovereignty, and war. She doesn&rsquo;t cause conflict; she witnesses and shapes its outcome &mdash; who deserves to endure, who rises to lead.</p>
+        </div>
+        <div class="card c-gheinir">
+          <h3>An Gheinir</h3>
+          <div class="epithet">the Lifebringer</div>
+          <span class="pron">AHN YEN-ear</span>
+          <p>Cycle, nature, and life. Maiden, mother, crone. Birth, growth, harvest, decay, and renewal.</p>
+        </div>
+        <div class="card c-chasanu">
+          <h3>Chasanu</h3>
+          <div class="epithet">the Broken Man</div>
+          <span class="pron">chah-SAH-noo</span>
+          <p>Suffering and compassion. Endurance as virtue; bearing pain faithfully as purification. The most widely worshipped of the six faces.</p>
+        </div>
+        <div class="card c-malakar">
+          <h3>Malakar</h3>
+          <div class="epithet">the Unseen Monarch</div>
+          <span class="pron">mah-lah-KAR</span>
+          <p>Absolute sovereignty and order. Submission as the correct posture before the divine. Law, will, obedience.</p>
+        </div>
+        <div class="card c-zaavon">
+          <h3>Zaavon</h3>
+          <div class="epithet">Pillar of Fire</div>
+          <span class="pron">zah-VOHN</span>
+          <p>Wrath and covenant. Jealous, demanding, retributive. Makes binding pacts with people or peoples and enforces them harshly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="worship">
+      <h2><span class="num">II</span>How People Worship</h2>
+      <p>Most traditions worship one face as if it were a complete, separate deity. A farmer might keep to An Gheinir, a soldier to An R&iacute;onach, a magistrate to Malakar &mdash; and nobody finds that strange.</p>
+      <div class="note">
+        <span class="label">A minority view</span>
+        <p>Some scholars claim the six faces are really facets of only two beings: <strong>An Kalamu</strong> and <strong>An Bandia</strong>, whose true names are rarely spoken. Most people would call that heretical, or just overly clever. Cross-referencing the six into larger patterns is a scholarly curiosity, not common knowledge.</p>
+      </div>
+      <p>You can see all six side by side in Taadel&rsquo;s Plaza Verdant, where each has its own shrine. See <a href="/dh/athruvel/pages/taadel.html#plaza">the Plaza Verdant</a>.</p>
+    </section>
+
+    <section id="magic">
+      <h2><span class="num">III</span>Magic</h2>
+      <p>Magic is simply part of how the world works &mdash; a current running through everything.</p>
+      <div class="grid">
+        <div class="card" style="--card-accent: var(--verdigris)">
+          <h3>Arcane</h3>
+          <p>Arcane casters tap the current directly, through study or innate talent.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>Divine</h3>
+          <p>Divine casters channel it through devotion to one of the six faces.</p>
+        </div>
+      </div>
+      <p>Neither is &ldquo;better&rdquo; or more legitimate than the other. They&rsquo;re just different doors into the same room.</p>
+    </section>
+
+    <section id="say-it">
+      <h2><span class="num">IV</span>Pronunciation</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Say it like</th></tr></thead>
+          <tbody>
+            <tr><td>An Kalamu</td><td>AHN kah-LAH-moo</td></tr>
+            <tr><td>Chasanu</td><td>chah-SAH-noo</td></tr>
+            <tr><td>Malakar</td><td>mah-lah-KAR</td></tr>
+            <tr><td>Zaavon</td><td>zah-VOHN</td></tr>
+            <tr><td>An Bandia</td><td>AHN ban-DEE-ah</td></tr>
+            <tr><td>An Eochair</td><td>AHN OH-khir</td></tr>
+            <tr><td>An R&iacute;onach</td><td>AHN REE-un-ukh</td></tr>
+            <tr><td>An Gheinir</td><td>AHN YEN-ear</td></tr>
+            <tr><td>Athruvel</td><td>ATH-roo-vel</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<!-- footer -->
+  <footer>
+    <div class="rule"></div>
+    <nav aria-label="Athruvel pages">
+      <a href="/dh/athruvel.html">Athruvel</a>
+      <a href="/dh/athruvel/pages/cosmology.html" aria-current="page">Cosmology</a>
+      <a href="/dh/athruvel/pages/major-civs.html">Major Civilizations</a>
+      <a href="/dh/athruvel/pages/taadel.html">Taadel</a>
+    </nav>
+    <small>Player-facing. This is what your character would reasonably know. If something you want isn't covered, ask.</small>
+  </footer>
+
+</body>
+</html>

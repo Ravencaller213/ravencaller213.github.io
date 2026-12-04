@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athruvel &mdash; Major Civilizations</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:         #0c0d11;
+      --surface:    #13151c;
+      --surface-hi: #191c26;
+      --border:     #272b38;
+      --accent:     #d9a65a;
+      --accent-dim: #8a6a38;
+      --verdigris:  #7fbfae;
+      --text:       #e6e1d6;
+      --muted:      #8f8a7c;
+      --eochair:    #8d7cd6;
+      --rionach:    #c4566a;
+      --gheinir:    #6fae6b;
+      --chasanu:    #a8a39a;
+      --malakar:    #6e93c9;
+      --zaavon:     #e0803a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Spectral', Georgia, serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 0%,  rgba(217,166,90,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 100%, rgba(127,191,174,0.05) 0%, transparent 70%);
+    }
+
+    .vert-rule {
+      position: fixed;
+      top: 0; bottom: 0; left: 3.5rem;
+      width: 1px;
+      background: var(--border);
+      z-index: 1;
+    }
+
+    .site-crumb, header, main, footer {
+      position: relative;
+      z-index: 2;
+      padding-left: 6rem;
+      padding-right: 3rem;
+      max-width: 62rem;
+    }
+
+    .site-crumb {
+      padding-top: 1.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .site-crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .site-crumb a:hover, .site-crumb a:focus-visible { color: var(--accent); }
+    .site-crumb .sep { color: var(--border); margin: 0 0.6rem; }
+
+    /* ── header ── */
+    header { padding-top: 3rem; padding-bottom: 2rem; }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .sub {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .lede {
+      margin-top: 1.6rem;
+      max-width: 40rem;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .flourish {
+      height: 1px;
+      margin-top: 2.2rem;
+      background: linear-gradient(90deg, var(--accent-dim), var(--border) 60%, transparent);
+    }
+
+    /* ── sections ── */
+    main { padding-bottom: 3rem; }
+    section { padding-top: 3rem; scroll-margin-top: 1rem; }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    h2 .num {
+      color: var(--accent-dim);
+      font-weight: 300;
+      margin-right: 0.6rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 1.8rem 0 0.4rem;
+      color: var(--accent);
+    }
+    p { margin-top: 0.9rem; max-width: 42rem; }
+    p:first-of-type { margin-top: 0.6rem; }
+    strong { font-weight: 500; color: #f3eee2; }
+    a { color: var(--verdigris); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+
+    ul.plain { margin-top: 0.8rem; padding-left: 1.3rem; max-width: 42rem; }
+    ul.plain li { margin-top: 0.4rem; }
+    ul.plain li::marker { color: var(--accent-dim); }
+
+    /* ── cards ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--card-accent, var(--accent-dim));
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem 1.2rem;
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    a.card:hover, a.card:focus-visible {
+      background: var(--surface-hi);
+      border-color: var(--card-accent, var(--accent));
+      transform: translateY(-3px);
+      color: inherit;
+    }
+    .card h3 { margin: 0; color: var(--text); font-size: 1.45rem; line-height: 1.2; }
+    .card .epithet {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--card-accent, var(--accent));
+    }
+    .card .pron {
+      display: inline-block;
+      margin-top: 0.15rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .card p { margin-top: 0.7rem; font-size: 0.97rem; line-height: 1.6; }
+    .card .go {
+      margin-top: 0.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent));
+    }
+    .card ul { margin: 0.7rem 0 0 1.1rem; font-size: 0.95rem; line-height: 1.55; }
+    .card ul li { margin-top: 0.2rem; }
+    .card ul li::marker { color: var(--accent-dim); }
+    .card .kv { margin-top: 0.7rem; font-size: 0.93rem; line-height: 1.55; }
+    .card .kv b { font-weight: 500; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-top: 0.5rem; }
+
+    .c-eochair { --card-accent: var(--eochair); }
+    .c-rionach { --card-accent: var(--rionach); }
+    .c-gheinir { --card-accent: var(--gheinir); }
+    .c-chasanu { --card-accent: var(--chasanu); }
+    .c-malakar { --card-accent: var(--malakar); }
+    .c-zaavon  { --card-accent: var(--zaavon); }
+
+    /* ── stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+      gap: 1px;
+      margin-top: 1.4rem;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stat { background: var(--surface); padding: 0.9rem 1rem; }
+    .stat .v { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.15; color: var(--text); }
+    .stat .l { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.15rem; }
+
+    /* ── tables ── */
+    .table-wrap { overflow-x: auto; margin-top: 1.2rem; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; min-width: 34rem; }
+    th, td { text-align: left; padding: 0.7rem 0.95rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    td:first-child { color: #f3eee2; font-weight: 400; white-space: nowrap; }
+    .table-wrap.wrap-first td:first-child { white-space: normal; }
+
+    /* ── callouts & misc ── */
+    .note {
+      margin-top: 1.6rem;
+      max-width: 42rem;
+      padding: 0.9rem 1.2rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--verdigris);
+      border-radius: 6px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .note .label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--verdigris);
+      margin-bottom: 0.2rem;
+    }
+    .note p { margin-top: 0.4rem; }
+    .note p:first-of-type { margin-top: 0; }
+    blockquote {
+      margin-top: 1.2rem;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--accent-dim);
+      font-style: italic;
+      font-size: 1.1rem;
+      max-width: 36rem;
+    }
+    blockquote cite { display: block; margin-top: 0.3rem; font-size: 0.85rem; font-style: normal; color: var(--muted); }
+
+    .toc {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover, .toc a:focus-visible { color: var(--accent); }
+
+    svg.map { width: 100%; max-width: 40rem; height: auto; margin-top: 1.4rem; display: block; }
+    svg.map text { font-family: 'Cormorant Garamond', serif; fill: var(--text); }
+    .caption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+    /* ── footer ── */
+    footer { padding-top: 2.5rem; padding-bottom: 4rem; }
+    footer .rule { height: 1px; background: var(--border); margin-bottom: 1.4rem; }
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    footer nav a { color: var(--muted); text-decoration: none; }
+    footer nav a:hover, footer nav a:focus-visible { color: var(--accent); }
+    footer nav a[aria-current="page"] { color: var(--accent); }
+    footer small { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.82rem; font-style: italic; }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 700px) {
+      .site-crumb, header, main, footer { padding-left: 5rem; padding-right: 1.5rem; }
+      .vert-rule { left: 2rem; }
+      body { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Breadcrumb nav panel -->
+  <div class="vert-rule"></div>
+
+  <div class="site-crumb">
+    <a href="/index.html">&larr; ravencaller</a><span class="sep">/</span><a href="/dh/athruvel.html">Athruvel</a>
+  </div>
+
+<!-- header -->
+  <header>
+    <p class="eyebrow">Athruvel &middot; Peoples &amp; Lands</p>
+    <h1>Major Civilizations</h1>
+    <p class="lede">One power dominates the continent&rsquo;s trade: the Taadeli Dominion. Around it lie the lands that feed it, and the places that stand apart from it.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#dominion">The Taadeli Dominion</a>
+      <a href="#regions">The Lands Around Taadel</a>
+      <a href="#places">Places Beyond</a>
+    </nav>
+    <div class="flourish"></div>
+  </header>
+
+<!-- content -->
+  <main>
+    <section id="dominion">
+      <h2><span class="num">I</span>The Taadeli Dominion</h2>
+      <p>The Dominion is governed from <a href="/dh/athruvel/pages/taadel.html">Taadel</a>, its capital and the continent&rsquo;s de facto trading hub. Its authority spreads outward from the city walls in rings, and it thins with distance.</p>
+      <p>Distances here are measured in <strong>units</strong> from the walls. One unit is about 18 miles.</p>
+      <div class="table-wrap wrap-first">
+        <table>
+          <thead><tr><th>Zone</th><th>Distance</th><th>What it&rsquo;s like</th></tr></thead>
+          <tbody>
+            <tr><td>The City Proper</td><td>Within the walls</td><td>Direct Council administration. A metropolis of about 150,000.</td></tr>
+            <tr><td>Inner Dominion</td><td>1&ndash;5 units<br />(18&ndash;90 mi)</td><td>Tight Council control. A few major settlements, farmland, and resource sites, all tied into the city&rsquo;s economy.</td></tr>
+            <tr><td>Secure Territory</td><td>5&ndash;20 units<br />(90&ndash;360 mi)</td><td>Council authority is enforced and stable. Ten or more settlements with local authorities answerable to the Council; roads are maintained and trade routes secured.</td></tr>
+            <tr><td>Frontier Zone</td><td>20&ndash;80 units<br />(360&ndash;1,440 mi)</td><td>The Council&rsquo;s presence weakens. Bandits, contested resources, and military outposts; local powers assert themselves. The Council&rsquo;s word is respected but not absolute.</td></tr>
+            <tr><td>The Marches</td><td>80+ units</td><td>Real frontier. Council presence is theoretical, outposts are abandoned or thinly staffed, and the land is independent or contested by rival powers.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <span class="label">Why Taadel matters</span>
+        <p>No major trade route can effectively bypass the city. Mountains to the east, a mountain wrap in the south, and highlands to the west funnel nearly everything through its crossroads. A chaotic Taadel disrupts commerce across the continent; a stable one becomes indispensable.</p>
+      </div>
+    </section>
+
+    <section id="regions">
+      <h2><span class="num">II</span>The Lands Around Taadel</h2>
+      <p>Taadel stands in temperate grassland with scattered woodlots, at the meeting point of four major trade corridors. Every direction has its own terrain, peoples, and goods. You don&rsquo;t have to be from one of them, but any of them will root a character quickly.</p>
+
+      <svg class="map" viewBox="0 0 600 380" role="img" aria-label="Schematic map: Taadel at the center, with the North, East, Southeast, South, Southwest, and West regions around it.">
+        <rect x="1" y="1" width="598" height="378" rx="8" fill="#13151c" stroke="#272b38" />
+        <g stroke="#272b38" stroke-width="1" stroke-dasharray="3 5">
+          <line x1="300" y1="70" x2="300" y2="310" /><line x1="110" y1="190" x2="490" y2="190" />
+          <line x1="300" y1="190" x2="440" y2="290" /><line x1="300" y1="190" x2="160" y2="290" />
+        </g>
+        <circle cx="300" cy="190" r="34" fill="#191c26" stroke="#d9a65a" stroke-width="1.5" />
+        <text x="300" y="195" text-anchor="middle" font-size="17" font-weight="600" style="fill:#d9a65a">Taadel</text>
+        <g text-anchor="middle" font-size="15" font-weight="600">
+          <text x="300" y="42">NORTH</text>
+          <text x="535" y="195">EAST</text>
+          <text x="65" y="195">WEST</text>
+          <text x="300" y="352">SOUTH</text>
+          <text x="470" y="318">SOUTHEAST</text>
+          <text x="130" y="318">SOUTHWEST</text>
+        </g>
+        <g text-anchor="middle" font-size="12.5" font-style="italic" style="fill:#8f8a7c">
+          <text x="300" y="60" style="fill:#8f8a7c">taiga &middot; evergreen forest</text>
+          <text x="535" y="213" style="fill:#8f8a7c">mountains &rarr; jungle</text>
+          <text x="65" y="213" style="fill:#8f8a7c">highlands</text>
+          <text x="300" y="370" style="fill:#8f8a7c">savanna &rarr; desert &middot; mountain wrap</text>
+          <text x="470" y="336" style="fill:#8f8a7c">marsh &middot; bog &middot; rainforest</text>
+          <text x="130" y="336" style="fill:#8f8a7c">plains &middot; savanna</text>
+        </g>
+      </svg>
+      <p class="caption">Schematic only; not to scale.</p>
+
+      <div class="grid">
+        <div class="card" style="--card-accent: var(--chasanu)">
+          <h3>North</h3>
+          <div class="epithet">Taiga &amp; evergreen forest</div>
+          <p>Deciduous forest thins into evergreen, then taiga. Furs, hunting, isolation, and harsh winters.</p>
+          <div class="kv"><b>Trade goods</b>The finest furs, amber, pine and spruce timber, and goods from northern peoples. Seasonal with the hunt and the logging.</div>
+        </div>
+        <div class="card" style="--card-accent: var(--gheinir)">
+          <h3>East</h3>
+          <div class="epithet">Mountains, rainforest &amp; jungle</div>
+          <p>A great north&ndash;south mountain chain forms a formidable barrier. Beyond it: rainforests, marshes, and bogs, then jungle climbing into the mountains themselves. Trapped moisture makes it extraordinarily biodiverse, with isolated mountain holds.</p>
+          <div class="kv"><b>Trade goods</b>Spices, rare plants, jungle hardwoods, furs, amber, gems, dyes and pigments, and small amounts of rare metals. It all comes through the passes or the long way round.</div>
+        </div>
+        <div class="card" style="--card-accent: var(--verdigris)">
+          <h3>Southeast</h3>
+          <div class="epithet">Marsh, bog &amp; rainforest</div>
+          <p>Difficult terrain and wetland communities. Trade moves slowly but steadily.</p>
+          <div class="kv"><b>Trade goods</b>Salt, fish, and wildfowl from the marshes; spices, rare plants, amber, furs, and jungle timber from the rainforest.</div>
+        </div>
+        <div class="card" style="--card-accent: var(--accent)">
+          <h3>South</h3>
+          <div class="epithet">Savanna, desert &amp; mountain wrap</div>
+          <p>Plains flatten into savanna and then true desert. A second mountain chain runs east&ndash;west and curves around the desert&rsquo;s southern edge, so southern trade is forced north. Oases, nomadic and desert-adapted peoples.</p>
+          <div class="kv"><b>Trade goods</b>Salt (abundant and valuable), gemstones, grain and dried foods from the oasis settlements, leather, bone, horn, and nomadic textiles and crafts.</div>
+        </div>
+        <div class="card" style="--card-accent: var(--zaavon)">
+          <h3>Southwest</h3>
+          <div class="epithet">Plains &amp; savanna</div>
+          <p>Pastoralism, large herds, and nomadic peoples. Trade is seasonal, driven by migration and weather.</p>
+          <div class="kv"><b>Trade goods</b>Pastoral goods: leather, bone, and livestock.</div>
+        </div>
+        <div class="card" style="--card-accent: var(--malakar)">
+          <h3>West</h3>
+          <div class="epithet">Forest, highlands &amp; small mountains</div>
+          <p>Deciduous forest gives way to rolling hills and grassland with a Scottish-highlands feel. A smaller mountain chain crosses the west, with sharp peaks in places and worn, ancient ones in others. Small mountain holds and smaller settlements.</p>
+          <div class="kv"><b>Trade goods</b>Timber, wool and sheep products, game, stone and slate, and local crafts and metalwork.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="places">
+      <h2><span class="num">III</span>Places Beyond</h2>
+      <p>A few settlements your characters might know, or come from.</p>
+      <div class="grid">
+        <div class="card" style="--card-accent: var(--malakar)">
+          <h3>Ravenna</h3>
+          <div class="epithet">A city west of Taadel</div>
+          <p>A regional city and livestock-trade partner of Taadel. A capitalist society where people with money make the rules, and where the philosophies of Malakar, the Unseen Monarch, prevail.</p>
+        </div>
+        <div class="card" style="--card-accent: var(--gheinir)">
+          <h3>Garden of Aster</h3>
+          <div class="epithet">West, in the Marches</div>
+          <p>A forest cloister of about 250 druids and rangers, sacred to An Gheinir, the Lifebringer. Fully independent of Taadel and the Dominion.</p>
+          <p>A council of women rules its politics, with no single head. The Garden reads male and female as necessary halves, as nature shows them, and holds fluid ideas of gender roles. Rangers, mostly men, guard the forest; druids, mostly women, protect the living area. An elite guard of 24 protects the temple and always moves as 12 pairs of one man and one woman.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="label">More to come</span>
+        <p>The Dominion is the only major power mapped out so far. Other nations and peoples will be added here as your characters meet them.</p>
+      </div>
+    </section>
+  </main>
+
+<!-- footer -->
+  <footer>
+    <div class="rule"></div>
+    <nav aria-label="Athruvel pages">
+      <a href="/dh/athruvel.html">Athruvel</a>
+      <a href="/dh/athruvel/pages/cosmology.html">Cosmology</a>
+      <a href="/dh/athruvel/pages/major-civs.html" aria-current="page">Major Civilizations</a>
+      <a href="/dh/athruvel/pages/taadel.html">Taadel</a>
+    </nav>
+    <small>Player-facing. This is what your character would reasonably know. If something you want isn't covered, ask.</small>
+  </footer>
+
+</body>
+</html>
