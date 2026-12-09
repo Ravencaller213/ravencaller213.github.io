@@ -169,6 +169,7 @@
     .card:nth-child(4) { animation-delay: 0.44s; }
     .card:nth-child(5) { animation-delay: 0.57s; }
     .card:nth-child(6) { animation-delay: 0.70s; }
+    .card:nth-child(7) { animation-delay: 0.83s; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(22px); }
@@ -751,6 +752,88 @@
       </div>
     </a>
     <!-- ══ END CARD: No Man's Sky ═══════════════════════════════ -->
+
+    <!-- ══ CARD: Daggerheart ═════════════════════════════════════ -->
+    <a class="card" href="/dh/athruvel.html">
+      <div class="card-inner">
+
+        <div class="card-img">
+          <!-- SVG illustration: crossroads city with six spokes / six faces motif -->
+          <svg viewBox="0 0 340 191" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="dh-bg" cx="50%" cy="50%" r="80%">
+                <stop offset="0%"   stop-color="#161326"/>
+                <stop offset="100%" stop-color="#0a0a12"/>
+              </radialGradient>
+              <linearGradient id="dh-opal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#a78bfa" stop-opacity="0.85"/>
+                <stop offset="50%"  stop-color="#38bdf8" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#4dd9c0" stop-opacity="0.8"/>
+              </linearGradient>
+              <radialGradient id="dh-glow" cx="50%" cy="50%" r="60%">
+                <stop offset="0%"   stop-color="#a78bfa" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#0a0a12" stop-opacity="0.9"/>
+              </radialGradient>
+            </defs>
+
+            <!-- background -->
+            <rect width="340" height="191" fill="url(#dh-bg)"/>
+
+            <!-- ambient orbs -->
+            <ellipse cx="270" cy="150" rx="90" ry="55" fill="#a78bfa" opacity="0.06"/>
+            <ellipse cx="60"  cy="40"  rx="80" ry="50" fill="#4dd9c0" opacity="0.05"/>
+
+            <!-- crossroads: six roads radiating from a central plaza -->
+            <g transform="translate(170, 90)">
+              <g stroke="url(#dh-opal)" stroke-width="1.2" stroke-linecap="round">
+                <line x1="0" y1="-30" x2="0" y2="-72"/>
+                <line x1="26" y1="-15" x2="62" y2="-36"/>
+                <line x1="26" y1="15" x2="62" y2="36"/>
+                <line x1="0" y1="30" x2="0" y2="72"/>
+                <line x1="-26" y1="15" x2="-62" y2="36"/>
+                <line x1="-26" y1="-15" x2="-62" y2="-36"/>
+              </g>
+              <circle r="34" fill="none" stroke="url(#dh-opal)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="20" fill="url(#dh-glow)" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.2"/>
+              <!-- six shrines -->
+              <g fill="#ddd8f0" opacity="0.85">
+                <circle cx="0" cy="-34" r="2.6"/>
+                <circle cx="29.4" cy="-17" r="2.6"/>
+                <circle cx="29.4" cy="17" r="2.6"/>
+                <circle cx="0" cy="34" r="2.6"/>
+                <circle cx="-29.4" cy="17" r="2.6"/>
+                <circle cx="-29.4" cy="-17" r="2.6"/>
+              </g>
+            </g>
+
+            <!-- feather strokes top-right -->
+            <g opacity="0.16" stroke="url(#dh-opal)" stroke-width="1.3" fill="none" stroke-linecap="round">
+              <path d="M318 24 Q292 20 284 10"/>
+              <path d="M322 36 Q294 30 282 20"/>
+              <path d="M316 48 Q290 42 280 32"/>
+            </g>
+
+            <!-- label -->
+            <text x="20" y="175" font-family="'DM Sans', sans-serif"
+                  font-size="8" letter-spacing="3"
+                  fill="#7a7495" opacity="0.8">daggerheart · athruvel</text>
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <div class="card-title">
+            Daggerheart
+            <span class="card-tag">Athruvel</span>
+          </div>
+          <p class="card-blurb">
+            Player's guide to Athruvel, a Daggerheart campaign setting: the six divine faces, the lands around the crossroads, and the city of Taadel.
+          </p>
+          <div class="card-arrow">Open project →</div>
+        </div>
+
+      </div>
+    </a>
+    <!-- ══ END CARD: Daggerheart ════════════════════════════════ -->
 
     <!-- ══ CARD: Repo List ══════════════════════════════════════ -->
     <a class="card" href="https://github.com/Ravencaller213?tab=repositories" target="_blank" rel="noopener">
