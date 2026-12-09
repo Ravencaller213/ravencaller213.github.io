@@ -10,11 +10,18 @@
 <link rel="stylesheet" href="/dh/charGen/app.css">
 </head>
 <body>
-<div class="site-crumb noprint"><a href="/index.html">Home</a> / <a href="/dh/index.html">Daggerheart</a> / Character generator</div>
-<div class="app">
-  <aside class="editor" id="editor" aria-label="Character editor"></aside>
-  <main class="preview" id="preview"><div class="preview-wrap" id="sheets"></div></main>
+<header class="ribbon noprint">
+  <a class="back" href="/dh/index.html" title="Daggerheart">&larr; Daggerheart</a>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <div class="rbtns"><button id="b-save">Save JSON</button><button id="b-load">Load JSON</button><button id="b-print" class="primary">Print / PDF</button></div>
+</header>
+<input type="file" id="f-load" accept=".json,application/json" style="display:none">
+<div class="panes">
+  <aside id="left" class="side noprint" aria-label="Active"></aside>
+  <main id="center"><div id="view" class="noprint"></div><div id="sheets"></div></main>
+  <aside id="right" class="side noprint" aria-label="Details and inactive"></aside>
 </div>
+<div id="toast" role="status"></div>
 <script src="/dh/charGen/app.js"></script>
 </body>
 </html>

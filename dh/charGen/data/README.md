@@ -4,7 +4,7 @@ JSON rules data for `/dh/charGen.html`. The generator is setting-neutral; settin
 
 | Path | Contents |
 |---|---|
-| `core.json` | Traits, trait array, defaults (gold mode, loadout size), ranges, tiers, class→domain table, advancement, ancestries, communities, death moves |
+| `core.json` (also `domainFiles`, the list of domain files to load, and `shop`, the equipment catalog) | Traits, trait array, defaults (gold mode, loadout size), ranges, tiers, class→domain table, advancement, ancestries, communities, death moves |
 | `classes/<class>.json` | Class features, subclasses (foundation / specialization / mastery), starting stats. Witch only for now |
 | `domains/<domain>.json` | Domain cards (`id, name, domain, level, type, recall, effect`). Dread (full) and Sage (sheet cards only) |
 | `settings/<setting>.json` | Optional preset. `andaluria.json`: community/ancestry/class notes, Session Zero questions, monster-hunter weapons and armor by tier |

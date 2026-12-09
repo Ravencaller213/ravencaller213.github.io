@@ -1,14 +1,75 @@
 {
   "status": "Transcribed from the Daggerheart How to Play deck (user upload) and Mirela's character sheet. Not checked against the SRD.",
   "traits": [
-    { "id": "agility", "abbr": "AGI", "name": "Agility", "skills": ["Sprint", "Leap", "Maneuver"] },
-    { "id": "strength", "abbr": "STR", "name": "Strength", "skills": ["Lift", "Smash", "Grapple"] },
-    { "id": "finesse", "abbr": "FIN", "name": "Finesse", "skills": ["Control", "Hide", "Tinker"] },
-    { "id": "instinct", "abbr": "INS", "name": "Instinct", "skills": ["Perceive", "Sense", "Navigate"] },
-    { "id": "presence", "abbr": "PRE", "name": "Presence", "skills": ["Charm", "Perform", "Deceive"] },
-    { "id": "knowledge", "abbr": "KNO", "name": "Knowledge", "skills": ["Recall", "Analyze", "Comprehend"] }
+    {
+      "id": "agility",
+      "abbr": "AGI",
+      "name": "Agility",
+      "skills": [
+        "Sprint",
+        "Leap",
+        "Maneuver"
+      ]
+    },
+    {
+      "id": "strength",
+      "abbr": "STR",
+      "name": "Strength",
+      "skills": [
+        "Lift",
+        "Smash",
+        "Grapple"
+      ]
+    },
+    {
+      "id": "finesse",
+      "abbr": "FIN",
+      "name": "Finesse",
+      "skills": [
+        "Control",
+        "Hide",
+        "Tinker"
+      ]
+    },
+    {
+      "id": "instinct",
+      "abbr": "INS",
+      "name": "Instinct",
+      "skills": [
+        "Perceive",
+        "Sense",
+        "Navigate"
+      ]
+    },
+    {
+      "id": "presence",
+      "abbr": "PRE",
+      "name": "Presence",
+      "skills": [
+        "Charm",
+        "Perform",
+        "Deceive"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "abbr": "KNO",
+      "name": "Knowledge",
+      "skills": [
+        "Recall",
+        "Analyze",
+        "Comprehend"
+      ]
+    }
   ],
-  "traitArray": [2, 1, 1, 0, 0, -1],
+  "traitArray": [
+    2,
+    1,
+    1,
+    0,
+    0,
+    -1
+  ],
   "defaults": {
     "level": 1,
     "hopeStart": 2,
@@ -20,32 +81,94 @@
     "goldMode": "handfuls",
     "goldUnit": "gp",
     "handfulValue": 10,
-    "startingInventory": ["A torch", "50 feet of rope", "Basic supplies", "A handful of gold"]
+    "startingInventory": [
+      "A torch",
+      "50 feet of rope",
+      "Basic supplies",
+      "A handful of gold"
+    ]
   },
   "ranges": [
-    { "name": "Melee", "note": "Close enough to touch" },
-    { "name": "Very Close", "note": "about 5-10 feet" },
-    { "name": "Close", "note": "about 10-30 feet" },
-    { "name": "Far", "note": "about 30-100 feet" },
-    { "name": "Very Far", "note": "about 100-300 feet" }
+    {
+      "name": "Melee",
+      "note": "Close enough to touch"
+    },
+    {
+      "name": "Very Close",
+      "note": "about 5-10 feet"
+    },
+    {
+      "name": "Close",
+      "note": "about 10-30 feet"
+    },
+    {
+      "name": "Far",
+      "note": "about 30-100 feet"
+    },
+    {
+      "name": "Very Far",
+      "note": "about 100-300 feet"
+    }
   ],
   "tiers": [
-    { "tier": 1, "levels": "1" },
-    { "tier": 2, "levels": "2-4" },
-    { "tier": 3, "levels": "5-7" },
-    { "tier": 4, "levels": "8-10" }
+    {
+      "tier": 1,
+      "levels": "1"
+    },
+    {
+      "tier": 2,
+      "levels": "2-4"
+    },
+    {
+      "tier": 3,
+      "levels": "5-7"
+    },
+    {
+      "tier": 4,
+      "levels": "8-10"
+    }
   ],
   "classDomains": {
-    "Bard": ["Codex", "Grace"],
-    "Druid": ["Arcana", "Sage"],
-    "Guardian": ["Blade", "Valor"],
-    "Ranger": ["Bone", "Sage"],
-    "Rogue": ["Grace", "Midnight"],
-    "Seraph": ["Splendor", "Valor"],
-    "Sorcerer": ["Arcana", "Midnight"],
-    "Warrior": ["Blade", "Bone"],
-    "Wizard": ["Codex", "Splendor"],
-    "Witch": ["Dread", "Sage"]
+    "Bard": [
+      "Codex",
+      "Grace"
+    ],
+    "Druid": [
+      "Arcana",
+      "Sage"
+    ],
+    "Guardian": [
+      "Blade",
+      "Valor"
+    ],
+    "Ranger": [
+      "Bone",
+      "Sage"
+    ],
+    "Rogue": [
+      "Grace",
+      "Midnight"
+    ],
+    "Seraph": [
+      "Splendor",
+      "Valor"
+    ],
+    "Sorcerer": [
+      "Arcana",
+      "Midnight"
+    ],
+    "Warrior": [
+      "Blade",
+      "Bone"
+    ],
+    "Wizard": [
+      "Codex",
+      "Splendor"
+    ],
+    "Witch": [
+      "Dread",
+      "Sage"
+    ]
   },
   "creationSteps": [
     "Choose a class and subclass",
@@ -60,103 +183,434 @@
   ],
   "advancement": [
     {
-      "tier": 2, "title": "Tier 2 · Levels 2–4",
+      "tier": 2,
+      "title": "Tier 2 · Levels 2–4",
       "subtitle": "Gain an Experience at +2 and +1 Proficiency at level 2",
       "options": [
-        { "label": "+1 to two unmarked traits, then mark them", "boxes": 3 },
-        { "label": "Gain a Hit Point slot", "boxes": 2 },
-        { "label": "Gain a Stress slot", "boxes": 2 },
-        { "label": "+1 to two Experiences", "boxes": 1 },
-        { "label": "Extra domain card (up to level 4)", "boxes": 1 },
-        { "label": "+1 Evasion", "boxes": 1 }
+        {
+          "label": "+1 to two unmarked traits, then mark them",
+          "boxes": 3
+        },
+        {
+          "label": "Gain a Hit Point slot",
+          "boxes": 2
+        },
+        {
+          "label": "Gain a Stress slot",
+          "boxes": 2
+        },
+        {
+          "label": "+1 to two Experiences",
+          "boxes": 1
+        },
+        {
+          "label": "Extra domain card (up to level 4)",
+          "boxes": 1
+        },
+        {
+          "label": "+1 Evasion",
+          "boxes": 1
+        }
       ]
     },
     {
-      "tier": 3, "title": "Tier 3 · Levels 5–7",
+      "tier": 3,
+      "title": "Tier 3 · Levels 5–7",
       "subtitle": "New Experience at +2, clear trait marks, +1 Proficiency",
       "options": [
-        { "label": "+1 to two unmarked traits, then mark them", "boxes": 3 },
-        { "label": "Gain a Hit Point slot", "boxes": 2 },
-        { "label": "Gain a Stress slot", "boxes": 2 },
-        { "label": "+1 to two Experiences", "boxes": 1 },
-        { "label": "Extra domain card (up to level 7)", "boxes": 1 },
-        { "label": "+1 Evasion", "boxes": 1 },
-        { "label": "Upgraded subclass card (Specialization)", "boxes": 1 },
-        { "label": "+1 Proficiency", "boxes": 2 },
-        { "label": "Multiclass", "boxes": 2 }
+        {
+          "label": "+1 to two unmarked traits, then mark them",
+          "boxes": 3
+        },
+        {
+          "label": "Gain a Hit Point slot",
+          "boxes": 2
+        },
+        {
+          "label": "Gain a Stress slot",
+          "boxes": 2
+        },
+        {
+          "label": "+1 to two Experiences",
+          "boxes": 1
+        },
+        {
+          "label": "Extra domain card (up to level 7)",
+          "boxes": 1
+        },
+        {
+          "label": "+1 Evasion",
+          "boxes": 1
+        },
+        {
+          "label": "Upgraded subclass card (Specialization)",
+          "boxes": 1
+        },
+        {
+          "label": "+1 Proficiency",
+          "boxes": 2
+        },
+        {
+          "label": "Multiclass",
+          "boxes": 2
+        }
       ]
     },
     {
-      "tier": 4, "title": "Tier 4 · Levels 8–10",
+      "tier": 4,
+      "title": "Tier 4 · Levels 8–10",
       "subtitle": "New Experience at +2, clear trait marks, +1 Proficiency",
       "options": [
-        { "label": "+1 to two unmarked traits, then mark them", "boxes": 3 },
-        { "label": "Gain a Hit Point slot", "boxes": 2 },
-        { "label": "Gain a Stress slot", "boxes": 2 },
-        { "label": "+1 to two Experiences", "boxes": 1 },
-        { "label": "Extra domain card", "boxes": 1 },
-        { "label": "+1 Evasion", "boxes": 1 },
-        { "label": "Upgraded subclass card (Mastery)", "boxes": 1 },
-        { "label": "+1 Proficiency", "boxes": 2 },
-        { "label": "Multiclass", "boxes": 2 }
+        {
+          "label": "+1 to two unmarked traits, then mark them",
+          "boxes": 3
+        },
+        {
+          "label": "Gain a Hit Point slot",
+          "boxes": 2
+        },
+        {
+          "label": "Gain a Stress slot",
+          "boxes": 2
+        },
+        {
+          "label": "+1 to two Experiences",
+          "boxes": 1
+        },
+        {
+          "label": "Extra domain card",
+          "boxes": 1
+        },
+        {
+          "label": "+1 Evasion",
+          "boxes": 1
+        },
+        {
+          "label": "Upgraded subclass card (Mastery)",
+          "boxes": 1
+        },
+        {
+          "label": "+1 Proficiency",
+          "boxes": 2
+        },
+        {
+          "label": "Multiclass",
+          "boxes": 2
+        }
       ]
     }
   ],
   "advancementNote": "Each level: choose two options (from this tier or earlier), update your thresholds, and take a domain card of your level or lower.",
   "communities": [
-    { "name": "Highborne", "desc": "The ruling elite and wealthy merchant families of a region." },
-    { "name": "Loreborne", "desc": "Chroniclers and keepers of hidden knowledge." },
-    { "name": "Orderborne", "desc": "Adherents and clergy of an institution or faith." },
-    { "name": "Ridgeborne", "desc": "Mountain dwellers who thrive among the most dangerous terrain." },
-    { "name": "Seaborne", "desc": "Tied to the specific waters they call home, in a port town or aboard a ship." },
-    { "name": "Slyborne", "desc": "Operate outside the law while holding to strict codes of honor among themselves." },
-    { "name": "Underborne", "desc": "Subterranean societies known for boldness in architecture and engineering." },
-    { "name": "Wanderborne", "desc": "Travelers and caravaners who follow the seasons.", "features": [
-      { "name": "Nomadic Pack", "text": "Once per session, spend a Hope to produce a useful mundane item.", "sessionBox": true }
-    ] },
-    { "name": "Wildborne", "desc": "Forest dwellers dedicated to conserving their homelands." },
-    { "name": "Duneborne", "desc": "Hardy peoples from scorching deserts and oases." },
-    { "name": "Frostborne", "desc": "Survivors of unforgiving tundras and glacial wastes." },
-    { "name": "Reborne", "desc": "Exiles severed from their ancestral culture and rebuilding an identity." },
-    { "name": "Warborne", "desc": "Communities shaped by active warzones." },
-    { "name": "Freeborne", "desc": "Communities that define themselves by freedom won in a rebellion." },
-    { "name": "Hearthborne", "desc": "Steady, wholesome lives laboring in fields and farms." }
+    {
+      "name": "Highborne",
+      "desc": "The ruling elite and wealthy merchant families of a region."
+    },
+    {
+      "name": "Loreborne",
+      "desc": "Chroniclers and keepers of hidden knowledge."
+    },
+    {
+      "name": "Orderborne",
+      "desc": "Adherents and clergy of an institution or faith."
+    },
+    {
+      "name": "Ridgeborne",
+      "desc": "Mountain dwellers who thrive among the most dangerous terrain."
+    },
+    {
+      "name": "Seaborne",
+      "desc": "Tied to the specific waters they call home, in a port town or aboard a ship."
+    },
+    {
+      "name": "Slyborne",
+      "desc": "Operate outside the law while holding to strict codes of honor among themselves."
+    },
+    {
+      "name": "Underborne",
+      "desc": "Subterranean societies known for boldness in architecture and engineering."
+    },
+    {
+      "name": "Wanderborne",
+      "desc": "Travelers and caravaners who follow the seasons.",
+      "features": [
+        {
+          "name": "Nomadic Pack",
+          "text": "Once per session, spend a Hope to produce a useful mundane item.",
+          "sessionBox": true
+        }
+      ]
+    },
+    {
+      "name": "Wildborne",
+      "desc": "Forest dwellers dedicated to conserving their homelands."
+    },
+    {
+      "name": "Duneborne",
+      "desc": "Hardy peoples from scorching deserts and oases."
+    },
+    {
+      "name": "Frostborne",
+      "desc": "Survivors of unforgiving tundras and glacial wastes."
+    },
+    {
+      "name": "Reborne",
+      "desc": "Exiles severed from their ancestral culture and rebuilding an identity."
+    },
+    {
+      "name": "Warborne",
+      "desc": "Communities shaped by active warzones."
+    },
+    {
+      "name": "Freeborne",
+      "desc": "Communities that define themselves by freedom won in a rebellion."
+    },
+    {
+      "name": "Hearthborne",
+      "desc": "Steady, wholesome lives laboring in fields and farms."
+    }
   ],
   "ancestries": [
-    { "name": "Aetheris", "desc": "Born with a celestial blessing.", "features": [
-      { "name": "Hallowed Aura", "text": "Once per long rest, when an ally within Close range rolls with Fear, change it into a roll with Hope.", "usedBox": true },
-      { "name": "Celestial Wings", "text": "You can fly. Once per scene while flying, spend a Hope instead of marking an Armor Slot." }
-    ] },
-    { "name": "Infernis", "desc": "Born with an infernal mark." },
-    { "name": "Clank", "desc": "Constructed beings of wood, iron, brass, or porcelain." },
-    { "name": "Elf", "desc": "Mystic, long-lived folk." },
-    { "name": "Drakona", "desc": "Wingless dragons in humanoid form with a powerful elemental breath." },
-    { "name": "Dwarf", "desc": "Short humanoids with square frames, dense musculature, and thick hair." },
-    { "name": "Faerie", "desc": "Winged humanoids with insectile features." },
-    { "name": "Faun", "desc": "Humanoid goats with curving horns, square pupils, and cloven hooves." },
-    { "name": "Firbolg", "desc": "Bovine humanoids with broad noses and long, drooping ears." },
-    { "name": "Fungril", "desc": "Humanoid mushrooms that communicate nonverbally." },
-    { "name": "Galapa", "desc": "Anthropomorphic turtles with large domed shells." },
-    { "name": "Giant", "desc": "Towering humanoids with broad shoulders, long arms, and one to three eyes." },
-    { "name": "Goblin", "desc": "Small humanoids with large eyes and massive membranous ears." },
-    { "name": "Halfling", "desc": "Small humanoids with large hairy feet and prominent rounded ears." },
-    { "name": "Human", "desc": "Dexterous hands, rounded ears, and bodies built for endurance.", "features": [
-      { "name": "High Stamina", "text": "One extra Stress slot at creation (7 total)." },
-      { "name": "Adaptability", "text": "When you fail a roll that used an Experience, mark a Stress to reroll it." }
-    ] },
-    { "name": "Katari", "desc": "Feline humanoids with retractable claws and slit pupils." },
-    { "name": "Orc", "desc": "Humanoids with square features and boar-like tusks." },
-    { "name": "Ribbet", "desc": "Anthropomorphic frogs with protruding eyes and webbed hands and feet." },
-    { "name": "Simiah", "desc": "Anthropomorphic monkeys and apes with long limbs and prehensile feet." },
-    { "name": "Earthkin", "desc": "Flesh combined with stone, clay, marble, or gems." },
-    { "name": "Emberkin", "desc": "Born of flesh and flame, with fiery hair and luminous veins." },
-    { "name": "Skykin", "desc": "Flesh-and-air kin with shifting skytone skin and wispy cloud hair." },
-    { "name": "Tidekin", "desc": "Semi-translucent, fin-eared, fully amphibious." },
-    { "name": "Gnome", "desc": "Nimble-fingered folk with a knack for short-range teleportation." }
+    {
+      "name": "Aetheris",
+      "desc": "Born with a celestial blessing.",
+      "features": [
+        {
+          "name": "Hallowed Aura",
+          "text": "Once per long rest, when an ally within Close range rolls with Fear, change it into a roll with Hope.",
+          "usedBox": true
+        },
+        {
+          "name": "Celestial Wings",
+          "text": "You can fly. Once per scene while flying, spend a Hope instead of marking an Armor Slot."
+        }
+      ]
+    },
+    {
+      "name": "Infernis",
+      "desc": "Born with an infernal mark."
+    },
+    {
+      "name": "Clank",
+      "desc": "Constructed beings of wood, iron, brass, or porcelain."
+    },
+    {
+      "name": "Elf",
+      "desc": "Mystic, long-lived folk."
+    },
+    {
+      "name": "Drakona",
+      "desc": "Wingless dragons in humanoid form with a powerful elemental breath."
+    },
+    {
+      "name": "Dwarf",
+      "desc": "Short humanoids with square frames, dense musculature, and thick hair."
+    },
+    {
+      "name": "Faerie",
+      "desc": "Winged humanoids with insectile features."
+    },
+    {
+      "name": "Faun",
+      "desc": "Humanoid goats with curving horns, square pupils, and cloven hooves."
+    },
+    {
+      "name": "Firbolg",
+      "desc": "Bovine humanoids with broad noses and long, drooping ears."
+    },
+    {
+      "name": "Fungril",
+      "desc": "Humanoid mushrooms that communicate nonverbally."
+    },
+    {
+      "name": "Galapa",
+      "desc": "Anthropomorphic turtles with large domed shells."
+    },
+    {
+      "name": "Giant",
+      "desc": "Towering humanoids with broad shoulders, long arms, and one to three eyes."
+    },
+    {
+      "name": "Goblin",
+      "desc": "Small humanoids with large eyes and massive membranous ears."
+    },
+    {
+      "name": "Halfling",
+      "desc": "Small humanoids with large hairy feet and prominent rounded ears."
+    },
+    {
+      "name": "Human",
+      "desc": "Dexterous hands, rounded ears, and bodies built for endurance.",
+      "features": [
+        {
+          "name": "High Stamina",
+          "text": "One extra Stress slot at creation (7 total)."
+        },
+        {
+          "name": "Adaptability",
+          "text": "When you fail a roll that used an Experience, mark a Stress to reroll it."
+        }
+      ]
+    },
+    {
+      "name": "Katari",
+      "desc": "Feline humanoids with retractable claws and slit pupils."
+    },
+    {
+      "name": "Orc",
+      "desc": "Humanoids with square features and boar-like tusks."
+    },
+    {
+      "name": "Ribbet",
+      "desc": "Anthropomorphic frogs with protruding eyes and webbed hands and feet."
+    },
+    {
+      "name": "Simiah",
+      "desc": "Anthropomorphic monkeys and apes with long limbs and prehensile feet."
+    },
+    {
+      "name": "Earthkin",
+      "desc": "Flesh combined with stone, clay, marble, or gems."
+    },
+    {
+      "name": "Emberkin",
+      "desc": "Born of flesh and flame, with fiery hair and luminous veins."
+    },
+    {
+      "name": "Skykin",
+      "desc": "Flesh-and-air kin with shifting skytone skin and wispy cloud hair."
+    },
+    {
+      "name": "Tidekin",
+      "desc": "Semi-translucent, fin-eared, fully amphibious."
+    },
+    {
+      "name": "Gnome",
+      "desc": "Nimble-fingered folk with a knack for short-range teleportation."
+    }
   ],
   "deathMoves": [
-    { "name": "Blaze of Glory", "text": "One final action that auto-critically succeeds, then your character passes on." },
-    { "name": "Avoid Death", "text": "Fall unconscious and risk gaining a permanent scar (a crossed-out Hope slot)." },
-    { "name": "Risk It All", "text": "Roll the Duality Dice. Hope higher means you stay up and clear HP/Stress." }
+    {
+      "name": "Blaze of Glory",
+      "text": "One final action that auto-critically succeeds, then your character passes on."
+    },
+    {
+      "name": "Avoid Death",
+      "text": "Fall unconscious and risk gaining a permanent scar (a crossed-out Hope slot)."
+    },
+    {
+      "name": "Risk It All",
+      "text": "Roll the Duality Dice. Hope higher means you stay up and clear HP/Stress."
+    }
+  ],
+  "shop": {
+    "note": "Not a full equipment list yet. Daggerheart sets no gold prices at creation, so items are free to add. Use Custom item for anything missing.",
+    "weapons": [
+      {
+        "name": "Wand",
+        "slot": "primary",
+        "trait": "Knowledge",
+        "range": "Far",
+        "damage": "d6+1 magic",
+        "feature": "None. One-handed.",
+        "source": "Witch (Mirela's sheet)"
+      },
+      {
+        "name": "Dualstaff",
+        "slot": "primary",
+        "trait": "Instinct",
+        "range": "Far",
+        "damage": "d6+3 magic",
+        "feature": "None. Two-handed.",
+        "source": "Witch (class note)"
+      },
+      {
+        "name": "Rune Shield",
+        "slot": "secondary",
+        "trait": "Knowledge",
+        "range": "Melee",
+        "damage": "d4 magic",
+        "feature": "Protective: +1 to your Armor Score.",
+        "armorBonus": 1,
+        "source": "Witch (Mirela's sheet)"
+      }
+    ],
+    "armor": [
+      {
+        "name": "Mage Robes",
+        "thresholds": [
+          4,
+          10
+        ],
+        "score": 2,
+        "feature": "Enchanted: add your Spellcast trait to your damage thresholds.",
+        "thresholdBonus": "spellcast",
+        "source": "Witch (Mirela's sheet)"
+      },
+      {
+        "name": "Gambeson",
+        "thresholds": [
+          5,
+          11
+        ],
+        "score": 3,
+        "feature": "Flexible: +1 to Evasion.",
+        "source": "Witch (class note)"
+      }
+    ],
+    "items": [
+      {
+        "name": "Torch",
+        "text": "A torch."
+      },
+      {
+        "name": "50 feet of rope",
+        "text": "50 feet of rope."
+      },
+      {
+        "name": "Basic supplies",
+        "text": "Basic adventuring supplies."
+      },
+      {
+        "name": "Handful of gold",
+        "text": "One handful of gold."
+      },
+      {
+        "name": "Minor Health Potion",
+        "text": "Clear 1d4 HP."
+      },
+      {
+        "name": "Minor Stamina Potion",
+        "text": "Clear 1d4 Stress."
+      },
+      {
+        "name": "A small, harmless pet",
+        "text": "A small, harmless pet."
+      },
+      {
+        "name": "A talking skull",
+        "text": "A talking skull."
+      },
+      {
+        "name": "Handwritten journal",
+        "text": "Craft tool."
+      },
+      {
+        "name": "Runestones",
+        "text": "Craft tool."
+      },
+      {
+        "name": "Tarot deck",
+        "text": "Craft tool."
+      },
+      {
+        "name": "Bone dice",
+        "text": "Craft tool."
+      }
+    ]
+  },
+  "domainFiles": [
+    "dread",
+    "sage"
   ]
 }
