@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dh/charGen/app.css?v=20261208b">
+<link rel="stylesheet" href="/dh/charGen/app.css?v=20261208c">
 </head>
 <body>
 <header class="ribbon noprint">
@@ -21,7 +21,10 @@
   <main id="center"><div id="view" class="noprint"></div><div id="sheets"></div></main>
   <aside id="right" class="side noprint" aria-label="Details and inactive"></aside>
 </div>
+<button class="handle h-left noprint" data-drawer="left" aria-label="Show active panel">Active</button>
+<button class="handle h-right noprint" data-drawer="right" aria-label="Show details panel">Details</button>
+<div class="backdrop noprint" data-drawer="close"></div>
 <div id="toast" role="status"></div>
-<script src="/dh/charGen/app.js?v=20261208b"></script>
+<script src="/dh/charGen/app.js?v=20261208c"></script>
 </body>
 </html>

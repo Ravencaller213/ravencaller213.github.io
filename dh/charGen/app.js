@@ -298,7 +298,7 @@
   }
   function showDetail(raw) {
     const [k, r] = raw.split(':'); UI.detail = { raw, k, i: +r };
-    renderDetail(); renderLeft(); renderLists();
+    renderDetail(); renderLeft(); renderLists(); if (narrow()) drawer('right');
   }
 
   /* ---------------- center views ---------------- */
@@ -411,7 +411,9 @@
     else { s.classList.add('off'); v.style.display = ''; v.innerHTML = VIEWS[UI.tab](); $('#center').scrollTop = 0; }
   }
   function renderAll() { renderRibbon(); renderLeft(); renderRight(); renderCenter(); renderSheet(); }
-  function setTab(t) { UI.tab = t; UI.detail = null; renderRibbon(); renderLeft(); renderRight(); renderCenter(); }
+  function drawer(w) { const b = document.body; const was = b.classList.contains('open-' + w); b.classList.remove('open-left', 'open-right'); if (w !== 'close' && !was) b.classList.add('open-' + w); }
+  const narrow = () => window.matchMedia('(max-width:1250px)').matches;
+  function setTab(t) { drawer('close'); UI.tab = t; UI.detail = null; renderRibbon(); renderLeft(); renderRight(); renderCenter(); }
 
   /* ---------------- events ---------------- */
   function wire() {
@@ -442,8 +444,10 @@
     });
     root.addEventListener('click', e => {
       const t = e.target, b = t.closest('button'), d = t.closest('[data-d]');
+      if (t.closest('.backdrop')) { drawer('close'); return; }
       if (b) {
         const ds = b.dataset;
+        if (ds.drawer) { drawer(ds.drawer); return; }
         if (ds.tab) return setTab(ds.tab);
         if (ds.mv != null) { toggleLoad(+ds.mv); return; }
         if (ds.rmcard != null) { C.domainCards.splice(+ds.rmcard, 1); UI.detail = null; renderAll2(); return; }
@@ -471,7 +475,7 @@
       }
       if (d && !b && !t.closest('input,textarea,select')) showDetail(d.dataset.d);
     });
-    window.addEventListener('resize', fit);
+    window.addEventListener('resize', fit); document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer('close'); });
   }
   function renderAll2() { renderLeft(); renderRight(); if (UI.tab === 'domains' || UI.tab === 'equipment') renderCenter(); renderSheet(); }
   function toggleLoad(i) {
