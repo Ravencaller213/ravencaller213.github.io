@@ -146,6 +146,46 @@ label{display:block;font-size:11px;color:var(--dim);margin:8px 0 3px;text-transf
 .sheet ul.pl{margin:0;padding-left:13px}
 .sheet .note-s{font-size:8.8px;color:#6e5f4c}
 
+
+/* ---------- equipment list ---------- */
+.stbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px}
+.stbl th{text-align:left;font:700 10.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:8px 10px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.stbl td{padding:8px 10px;border-bottom:1px solid #20242d;vertical-align:top}
+.stbl td:first-child,.stbl th:first-child{width:34px;padding-right:0}
+.stbl td.ck input,.stbl th.ck input{width:15px;height:15px;accent-color:var(--accent)}
+.srow{cursor:pointer}.srow:hover{background:#1c2029}.srow.sel{background:#2a2418;box-shadow:inset 3px 0 0 var(--accent)}
+.srow td:nth-child(2){font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+
+/* ---------- domain cards ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:30px}
+.gc{--dc:#d9a65a;position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--dc) 20%,#1a1d26) 0%,#141720 62%),#141720;
+  border:1px solid color-mix(in srgb,var(--dc) 60%,#262a35);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.03);transition:transform .15s,box-shadow .15s}
+.cgrid .gc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 1px var(--dc)}
+.gc::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--dc) 30%,transparent);border-radius:10px;pointer-events:none}
+.gc-band{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:linear-gradient(90deg,var(--dc),color-mix(in srgb,var(--dc) 45%,#000));color:#fff;font:700 10px Inter;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.gc-rc{font-weight:600;letter-spacing:.12em;background:rgba(0,0,0,.28);border-radius:10px;padding:2px 8px}.gc-rc b{font-size:12px;margin-left:3px}
+.gc-head{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:14px 16px 4px}
+.gc-lv{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 20px Lora,serif;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--dc) 55%,#fff),var(--dc) 55%,color-mix(in srgb,var(--dc) 55%,#000));box-shadow:0 0 0 2px #12141b,0 0 0 3px var(--dc),0 0 14px color-mix(in srgb,var(--dc) 55%,transparent);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.gc h4{margin:0;font:600 19px/1.15 Lora,serif;color:#f1ebdd}
+.gc-types{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.gc-types i{font:600 9.5px Inter;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--dc) 70%,#fff);border:1px solid color-mix(in srgb,var(--dc) 50%,transparent);border-radius:9px;padding:1px 8px}
+.gc-rule{display:flex;align-items:center;gap:8px;margin:10px 16px 2px;color:var(--dc);font-size:8px}
+.gc-rule::before,.gc-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--dc) 70%,transparent),transparent)}
+.gc-tx{flex:1;padding:6px 18px 10px;font-size:13px;line-height:1.5;color:#d9d4c8}
+.gc-tx p:first-child{margin-top:0}
+.gc-tx b{color:#fff}
+.gc-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 14px 12px;margin-top:auto;border-top:1px solid color-mix(in srgb,var(--dc) 25%,#242833);background:rgba(0,0,0,.18)}
+.gc-foot .own{color:var(--dc);font:700 10px Inter;letter-spacing:.14em;text-transform:uppercase;margin-right:auto}
+.gc.owned{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 1px var(--dc)}
+.dbox .gc{margin:6px 0 4px}
+.sc.cc{border-left:4px solid var(--dc)}
+/* sheet card accents */
+.sheet .dc{border-top:3px solid var(--dc,var(--bd))}
+.sheet .dc .t{grid-template-columns:24px 1fr auto}
+.sheet .dc .lv{width:21px;height:21px;border-radius:50%;border:1.5px solid var(--dc,var(--orange));display:grid;place-items:center;font-size:11.5px;color:var(--ink);line-height:1}
+
 /* ---------- Print ---------- */
 @page{size:letter;margin:0}
 @media print{

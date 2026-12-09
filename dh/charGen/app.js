@@ -120,7 +120,7 @@
 
   function dcard(k, idx) {
     const rc = k.recall == null || k.recall === '' ? '&ndash;' : k.recall;
-    return `<div class="dc ${k.loadout ? '' : 'out'}" data-d="card:${idx}"><div class="t"><div class="lv">${k.level}</div><div><div class="cn">${esc(k.name)}</div><div class="ct">${esc(k.domain)} &middot; ${esc((k.type || '').replace(/\/.*/, ''))}</div></div><div class="rc">RECALL<b>${rc}</b></div></div>
+    return `<div class="dc ${k.loadout ? '' : 'out'}" style="--dc:${dcColor(k.domain)}" data-d="card:${idx}"><div class="t"><div class="lv">${k.level}</div><div><div class="cn">${esc(k.name)}</div><div class="ct">${esc(k.domain)} &middot; ${esc((k.type || '').replace(/\/.*/, ''))}</div></div><div class="rc">RECALL<b>${rc}</b></div></div>
      <div class="tx">${rich(k.effect)}</div><div class="ld">${box()} ${k.loadout ? 'IN LOADOUT' : 'VAULT'}</div></div>`;
   }
   function page2(c, d) {
@@ -186,7 +186,7 @@
   }
 
   /* ---------------- state & helpers ---------------- */
-  const UI = { tab: 'sheet', detail: null, domSort: 'class', domClass: null, domOff: {}, domQ: '', domMax: 10, shopCat: 'weapons', shopQ: '' };
+  const UI = { tab: 'sheet', detail: null, domSort: 'class', domClass: null, domOff: {}, domQ: '', domMax: 10, shopCat: 'weapons', shopQ: '', shopSel: new Set() };
   const TABS = [['settings', 'Settings'], ['sheet', 'Character Sheet'], ['domains', 'Domains'], ['equipment', 'Equipment'], ['background', 'Background'], ['description', 'Description']];
   const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
   function setP(o, p, v) { const ks = p.split('.'); const l = ks.pop(); let t = o; ks.forEach((k, n) => { if (t[k] == null) t[k] = /^\d+$/.test(ks[n + 1] || l) ? [] : {}; t = t[k]; }); t[l] = v; }
@@ -212,12 +212,22 @@
     return c;
   }
 
+  const DOM_COLORS = { arcana: '#8b5cf6', blade: '#d6453d', bone: '#b8a98a', codex: '#4f7fe0', grace: '#e0689a', midnight: '#5b5fc7', sage: '#4fa56a', splendor: '#e3b341', valor: '#e8803a', dread: '#a3223b' };
+  const dcColor = d => DOM_COLORS[String(d || '').toLowerCase()] || '#d9a65a';
+  function cardFace(c, foot, cls) {
+    const types = String(c.type || '').split('/').map(x => x.trim()).filter(Boolean);
+    const rc = c.recall == null || c.recall === '' ? '\u2013' : c.recall;
+    return `<div class="gc ${cls || ''}" style="--dc:${dcColor(c.domain)}"><div class="gc-band"><span>${esc(c.domain)}</span><span class="gc-rc">Recall <b>${rc}</b></span></div>
+      <div class="gc-head"><div class="gc-lv">${esc(c.level)}</div><div><h4>${esc(c.name)}</h4><div class="gc-types">${types.map(t => `<i>${esc(t)}</i>`).join('')}</div></div></div>
+      <div class="gc-rule"><span>\u25c6</span></div><div class="gc-tx rich">${rich(c.effect) || '<p class="hint">No text yet.</p>'}</div>${foot ? `<div class="gc-foot">${foot}</div>` : ''}</div>`;
+  }
+
   /* ---------------- ribbon / panes ---------------- */
   function renderRibbon() {
     $('#tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab ${UI.tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('');
   }
   function sideCard(k, i) {
-    return `<div class="sc ${UI.detail && UI.detail.k === 'card' && UI.detail.i === i ? 'sel' : ''}" data-d="card:${i}"><div><b>${esc(k.name)}</b><small>${esc(k.domain)} &middot; L${k.level} &middot; Recall ${k.recall == null || k.recall === '' ? '–' : k.recall}</small></div><button data-mv="${i}" title="${k.loadout ? 'Move to vault' : 'Move to loadout'}">${k.loadout ? 'Vault →' : '← Load'}</button></div>`;
+    return `<div class="sc cc ${UI.detail && UI.detail.k === 'card' && UI.detail.i === i ? 'sel' : ''}" style="--dc:${dcColor(k.domain)}" data-d="card:${i}"><div><b>${esc(k.name)}</b><small>${esc(k.domain)} &middot; L${k.level} &middot; Recall ${k.recall == null || k.recall === '' ? '–' : k.recall}</small></div><button data-mv="${i}" title="${k.loadout ? 'Move to vault' : 'Move to loadout'}">${k.loadout ? 'Vault →' : '← Load'}</button></div>`;
   }
   function renderLeft() {
     if (UI.tab === 'equipment') {
@@ -254,7 +264,7 @@
     switch (k) {
       case 'card': {
         const c = C.domainCards[i]; if (!c) return '';
-        return `<div class="dh"><h3>${esc(c.name)}</h3>${close}</div><div class="meta">${esc(c.domain)} &middot; Level ${c.level} &middot; ${esc(c.type || '')} &middot; Recall ${c.recall == null || c.recall === '' ? '–' : c.recall}</div><div class="rich">${rich(c.effect)}</div>
+        return `<div class="dh"><span class="meta">Domain card</span>${close}</div>${cardFace(c)}
          <div class="btns"><button data-mv="${i}">${c.loadout ? 'Move to vault' : 'Move to loadout'}</button><button data-rmcard="${i}">Remove card</button></div>
          <details><summary>Edit</summary><div class="body">${field('Name', `domainCards.${i}.name`)}<div class="row c2">${field('Domain', `domainCards.${i}.domain`)}${field('Level', `domainCards.${i}.level`, { type: 'number' })}${field('Type', `domainCards.${i}.type`)}${field('Recall', `domainCards.${i}.recall`, { type: 'number' })}</div>${field('Effect', `domainCards.${i}.effect`, { area: 1, rows: 7 })}</div></details>`;
       }
@@ -284,6 +294,12 @@
         const t = C.inventory[i]; if (t == null) return '';
         return `<div class="dh"><h3>${esc(String(t).split(' · ')[0])}</h3>${close}</div><div class="rich">${inl(t)}</div><div class="btns"><button data-rminv="${i}">Remove</button></div><details><summary>Edit</summary><div class="body">${field('Text', 'inventory.' + i, { area: 1, rows: 3 })}</div></details>`;
       }
+      case 'shop': {
+        const [, cat, n] = dt.split(':'), x = shopEntries()[cat] && shopEntries()[cat][+n]; if (!x) return '';
+        const stats = cat === 'weapons' ? `${esc(x.trait)} \u00b7 ${esc(x.range)} \u00b7 ${esc(x.damage)}` : cat === 'armor' ? `Base ${x.base[0]} / ${x.base[1]} \u00b7 score ${x.score}` : '';
+        const eq = cat === 'weapons' ? `<button class="primary" data-shop="eq:weapons:${n}">Equip as ${x.slot}</button>` : cat === 'armor' ? `<button class="primary" data-shop="eq:armor:${n}">Equip</button>` : '';
+        return `<div class="dh"><h3>${esc(x.name)}</h3>${close}</div><div class="meta">${cat === 'weapons' ? esc(x.slot) + ' weapon' : cat === 'armor' ? 'Armor' : 'Item'}${x.source ? ' \u00b7 ' + esc(x.source) : ''}</div><div class="rich"><p><b>${stats}</b></p>${rich(x.feature || x.text || '')}</div><div class="btns">${eq}<button data-shop="inv:${cat}:${n}">Add to inventory</button></div>`;
+      }
       case 'tr': {
         const t = D.core.traits.find(x => x.id === rest); if (!t) return '';
         return `<div class="dh"><h3>${t.name} ${fmt(+C.traits[t.id] || 0)}</h3>${close}</div><div class="meta">Trait${t.id === C.spellcastTrait ? ' · Spellcast trait' : ''}</div><div class="rich"><p>${t.skills.join(', ')}</p></div><div class="body">${field('Modifier', 'traits.' + t.id, { type: 'number' })}</div>`;
@@ -298,7 +314,7 @@
   }
   function showDetail(raw) {
     const [k, r] = raw.split(':'); UI.detail = { raw, k, i: +r };
-    renderDetail(); renderLeft(); renderLists(); if (narrow()) drawer('right');
+    renderDetail(); renderLeft(); renderLists(); document.querySelectorAll('.srow').forEach(r => r.classList.toggle('sel', r.dataset.d === raw)); if (narrow()) drawer('right');
   }
 
   /* ---------------- center views ---------------- */
@@ -343,8 +359,8 @@
     const owned = id => C.domainCards.findIndex(k => k.id === id);
     const tiles = list.map(c => {
       const o = owned(c.id), m = mine.includes(c.domain.toLowerCase());
-      return `<div class="dt ${m ? 'mine' : ''}"><div class="dth"><b>${esc(c.name)}</b><span>${esc(c.domain)} · L${c.level} · ${esc(c.type || '')} · Recall ${c.recall == null ? '–' : c.recall}</span></div><div class="rich">${rich(c.effect)}</div>
-       <div class="btns">${o >= 0 ? `<span class="own">${C.domainCards[o].loadout ? 'In loadout' : 'In vault'}</span><button data-mv="${o}">${C.domainCards[o].loadout ? 'To vault' : 'To loadout'}</button><button data-rmcard="${o}">Remove</button>` : `<button data-addcard="${c.id}:1">Add to loadout</button><button data-addcard="${c.id}:0">Add to vault</button>`}</div></div>`;
+      const foot = o >= 0 ? `<span class="own">${C.domainCards[o].loadout ? 'In loadout' : 'In vault'}</span><button data-mv="${o}">${C.domainCards[o].loadout ? 'To vault' : 'To loadout'}</button><button data-rmcard="${o}">Remove</button>` : `<button data-addcard="${c.id}:1">Add to loadout</button><button data-addcard="${c.id}:0">Add to vault</button>`;
+      return cardFace(c, foot, (m ? 'mine ' : '') + (o >= 0 ? 'owned' : ''));
     }).join('');
     const miss = domNames.filter(n => !have.has(n.toLowerCase()));
     return `<div class="view-in"><h2>Domains</h2>
@@ -355,7 +371,7 @@
       <div class="chips">${[...have].sort().map(h => { const n = cap(h); return `<label class="chip"><input type="checkbox" data-doff="${n}" ${UI.domOff[n] ? '' : 'checked'}> ${n}${mine.includes(h) ? ' ★' : ''}</label>`; }).join('')}</div>
       <div class="hint">★ = a domain of ${vc}. Switch "Treat as class" to explore multiclass options. ${miss.length ? 'Not transcribed yet: ' + miss.join(', ') + '.' : ''}</div>
       <div class="btns"><button id="b-custom">Add custom card</button></div></div>
-     <div class="dgrid">${tiles || '<div class="hint">No cards match.</div>'}</div></div>`;
+     <div class="cgrid">${tiles || '<div class="hint">No cards match.</div>'}</div></div>`;
   }
 
   function shopEntries() {
@@ -370,18 +386,19 @@
     }
     return out;
   }
+  const invLine = (cat, x) => cat === 'weapons' ? [x.name, [x.trait, x.range, x.damage].filter(Boolean).join(' \u00b7 '), x.feature].filter(Boolean).join(' \u00b7 ') : cat === 'armor' ? `${x.name} \u00b7 base ${x.base[0]} / ${x.base[1]}, score ${x.score} \u00b7 ${x.feature || ''}` : (x.text ? x.name + ' \u00b7 ' + x.text : x.name);
   function viewEquipment() {
     const e = shopEntries(), cat = UI.shopCat, q = UI.shopQ;
-    const match = x => !q || JSON.stringify(x).toLowerCase().includes(q);
     const cats = [['weapons', 'Weapons'], ['armor', 'Armor'], ['items', 'Items']];
-    const tiles = e[cat].filter(match).map((x, i) => {
-      const stats = cat === 'weapons' ? `${esc(x.trait)} · ${esc(x.range)} · ${esc(x.damage)}` : cat === 'armor' ? `Base ${x.base[0]} / ${x.base[1]} · score ${x.score}` : '';
-      const btns = cat === 'weapons' ? `<button data-shop="eq:weapons:${e[cat].indexOf(x)}">Equip as ${x.slot}</button>` : cat === 'armor' ? `<button data-shop="eq:armor:${e[cat].indexOf(x)}">Equip</button>` : '';
-      return `<div class="dt"><div class="dth"><b>${esc(x.name)}</b><span>${cat === 'weapons' ? esc(x.slot) + ' · ' : ''}${esc(x.source || '')}</span></div><div class="rich"><p>${stats}</p>${rich(x.feature || x.text || '')}</div><div class="btns">${btns}<button data-shop="inv:${cat}:${e[cat].indexOf(x)}">Add to inventory</button></div></div>`;
-    }).join('');
-    return `<div class="view-in"><h2>Equipment shop</h2><p class="hint">${esc(D.core.shop.note)}${C.settingId ? ' Weapon and armor stats follow your level (tier ' + tierOf(C.level) + ').' : ''}</p>
-     <div class="panel"><div class="btns">${cats.map(([k, l]) => `<button class="tab ${cat === k ? 'on' : ''}" data-shopcat="${k}">${l}</button>`).join('')}</div><label>Search</label><input id="e-q" value="${esc(q)}"></div>
-     <div class="dgrid">${tiles || '<div class="hint">Nothing matches.</div>'}</div>
+    const rows = e[cat].map((x, i) => [x, i]).filter(r => !q || JSON.stringify(r[0]).toLowerCase().includes(q));
+    const cols = cat === 'weapons' ? ['Name', 'Slot', 'Trait \u00b7 Range', 'Damage', 'Source'] : cat === 'armor' ? ['Name', 'Thresholds', 'Score', 'Feature', 'Source'] : ['Name', 'Details'];
+    const cells = x => cat === 'weapons' ? [x.name, x.slot, `${x.trait} \u00b7 ${x.range}`, x.damage, x.source] : cat === 'armor' ? [x.name, x.base[0] + ' / ' + x.base[1], x.score, (x.feature || '').split(':')[0], x.source] : [x.name, x.text];
+    const key = i => cat + ':' + i, selN = UI.shopSel.size, allOn = rows.length && rows.every(r => UI.shopSel.has(key(r[1])));
+    const body = rows.map(([x, i]) => `<tr class="srow ${UI.detail && UI.detail.raw === 'shop:' + key(i) ? 'sel' : ''}" data-d="shop:${key(i)}"><td class="ck"><input type="checkbox" data-shopsel="${key(i)}" ${UI.shopSel.has(key(i)) ? 'checked' : ''}></td>${cells(x).map(c => `<td>${esc(c == null ? '' : c)}</td>`).join('')}</tr>`).join('');
+    return `<div class="view-in"><h2>Equipment shop</h2><p class="hint">${esc(D.core.shop.note)}${C.settingId ? ' Weapon and armor stats follow your level (tier ' + tierOf(C.level) + ').' : ''} Tick items to add several at once, or click one to see it and equip it.</p>
+     <div class="panel"><div class="btns">${cats.map(([k, l]) => `<button class="tab ${cat === k ? 'on' : ''}" data-shopcat="${k}">${l}</button>`).join('')}</div>
+      <div class="row c2"><div><label>Search</label><input id="e-q" value="${esc(q)}"></div><div class="btns" style="align-self:end"><button class="primary" id="b-addsel" ${selN ? '' : 'disabled'}>Add ${selN || ''} selected to inventory</button><button id="b-clrsel" ${selN ? '' : 'disabled'}>Clear</button></div></div></div>
+     <table class="stbl"><thead><tr><th class="ck"><input type="checkbox" id="shop-all" ${allOn ? 'checked' : ''} title="Select all shown"></th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${body || `<tr><td colspan="${cols.length + 1}" class="hint">Nothing matches.</td></tr>`}</tbody></table>
      <div class="panel"><h3>Custom item</h3><div class="row c2"><div><label>Name</label><input id="ci-name"></div><div><label>Details</label><input id="ci-text"></div></div><div class="btns"><button id="b-ci">Add to inventory</button></div></div></div>`;
   }
 
@@ -408,7 +425,8 @@
   function renderCenter() {
     const v = $('#view'), s = $('#sheets');
     if (UI.tab === 'sheet') { v.style.display = 'none'; s.classList.remove('off'); v.innerHTML = ''; fit(); }
-    else { s.classList.add('off'); v.style.display = ''; v.innerHTML = VIEWS[UI.tab](); $('#center').scrollTop = 0; }
+    else { const keep = UI.lastTab === UI.tab ? $('#center').scrollTop : 0; s.classList.add('off'); v.style.display = ''; v.innerHTML = VIEWS[UI.tab](); $('#center').scrollTop = keep; }
+    UI.lastTab = UI.tab;
   }
   function renderAll() { renderRibbon(); renderLeft(); renderRight(); renderCenter(); renderSheet(); }
   function drawer(w) { const b = document.body; const was = b.classList.contains('open-' + w); b.classList.remove('open-left', 'open-right'); if (w !== 'close' && !was) b.classList.add('open-' + w); }
@@ -440,6 +458,8 @@
       if (t.id === 'd-sort') { UI.domSort = t.value; renderCenter(); }
       if (t.id === 'd-class') { UI.domClass = t.value; renderCenter(); }
       if (t.id === 'd-max') { UI.domMax = +t.value; renderCenter(); }
+      if (t.dataset && t.dataset.shopsel) { t.checked ? UI.shopSel.add(t.dataset.shopsel) : UI.shopSel.delete(t.dataset.shopsel); renderCenter(); }
+      if (t.id === 'shop-all') { document.querySelectorAll('[data-shopsel]').forEach(c => t.checked ? UI.shopSel.add(c.dataset.shopsel) : UI.shopSel.delete(c.dataset.shopsel)); renderCenter(); }
       if (t.dataset && t.dataset.doff) { UI.domOff[t.dataset.doff] = !t.checked; renderCenter(); }
     });
     root.addEventListener('click', e => {
@@ -470,6 +490,8 @@
         case 'b-ci': { const n = $('#ci-name').value.trim(); if (!n) return; const x = $('#ci-text').value.trim(); C.inventory.push(x ? n + ' · ' + x : n); $('#ci-name').value = ''; $('#ci-text').value = ''; renderAll2(); toast('Added ' + n); return; }
         case 'b-qa': { const q = $('#qa-q').value.trim(); if (!q) return; C.qa.push({ group: $('#qa-group').value, q, a: '', custom: true }); renderCenter(); renderSheet(); return; }
         case 'b-suggest': suggest(); return;
+        case 'b-addsel': addSelected(); return;
+        case 'b-clrsel': UI.shopSel.clear(); renderCenter(); return;
         case 'b-adddesc': C.description.push(['', '']); renderCenter(); return;
         case 'b-commondesc': { const have = C.description.map(r => r[0].toLowerCase()); ['Eyes', 'Hair', 'Skin', 'Build', 'Height', 'Clothes', 'Attitude', 'Personality', 'Mannerisms', 'Voice'].forEach(k => { if (!have.includes(k.toLowerCase())) C.description.push([k, '']); }); renderCenter(); return; }
       }
@@ -492,13 +514,18 @@
   }
   function shopAct(a) {
     const [act, cat, i] = a.split(':'), x = shopEntries()[cat][+i]; if (!x) return;
-    const line = o => [o.name, [o.trait, o.range, o.damage].filter(Boolean).join(' · '), o.feature].filter(Boolean).join(' · ');
     const stash = (o, label) => { if (o && o.name) C.inventory.push(label(o)); };
-    if (act === 'inv') { C.inventory.push(cat === 'weapons' ? line(x) : cat === 'armor' ? `${x.name} · base ${x.base[0]} / ${x.base[1]}, score ${x.score} · ${x.feature || ''}` : (x.text ? x.name + ' · ' + x.text : x.name)); toast('Added ' + x.name); }
-    else if (cat === 'weapons') { const key = x.slot; stash(C[key], line); const n = { name: x.name, trait: x.trait, range: x.range, damage: x.damage, feature: x.feature }; if (key === 'secondary') n.armorBonus = x.armorBonus || 0; C[key] = n; toast(x.name + ' equipped'); }
-    else { const a0 = C.armor; stash(a0, o => `${o.name} · base ${o.base[0]} / ${o.base[1]}, score ${o.score} · ${o.feature || ''}`); C.armor = { name: x.name, base: x.base.slice(), score: x.score, feature: x.feature || '', thresholdBonus: x.thresholdBonus || '' }; toast(x.name + ' equipped'); }
+    if (act === 'inv') { C.inventory.push(invLine(cat, x)); toast('Added ' + x.name); }
+    else if (cat === 'weapons') { const key = x.slot; stash(C[key], o => invLine('weapons', o)); const n = { name: x.name, trait: x.trait, range: x.range, damage: x.damage, feature: x.feature }; if (key === 'secondary') n.armorBonus = x.armorBonus || 0; C[key] = n; toast(x.name + ' equipped'); }
+    else { stash(C.armor, o => `${o.name} \u00b7 base ${o.base[0]} / ${o.base[1]}, score ${o.score} \u00b7 ${o.feature || ''}`); C.armor = { name: x.name, base: x.base.slice(), score: x.score, feature: x.feature || '', thresholdBonus: x.thresholdBonus || '' }; toast(x.name + ' equipped'); }
     renderAll2();
   }
+  function addSelected() {
+    const e = shopEntries(); let n = 0;
+    UI.shopSel.forEach(k => { const [cat, i] = k.split(':'), x = e[cat] && e[cat][+i]; if (x) { C.inventory.push(invLine(cat, x)); n++; } });
+    UI.shopSel.clear(); renderAll2(); toast(n + ' item' + (n === 1 ? '' : 's') + ' added to inventory');
+  }
+
   function suggest() {
     const cl = D.classes[C.classId], st = D.settings[C.settingId], have = new Set(C.qa.map(x => x.q)), add = (g, q) => { if (q && !have.has(q)) { have.add(q); C.qa.push({ group: g, q, a: '' }); } };
     ((cl && cl.backgroundQuestions) || []).forEach(q => add(/dream|advice/i.test(q) ? 'Connections' : 'Background', q));
