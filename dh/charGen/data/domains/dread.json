@@ -1,0 +1,199 @@
+{
+  "domain": "Dread",
+  "status": "homebrew/playtest transcription - unverified against official text",
+  "cards": [
+    {
+      "id": "dread-blighting-strike",
+      "name": "Blighting Strike",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell",
+      "effect": "Make a Spellcast Roll against a target within Far range. On a success:\n- Roll with Hope: d6+1 magic damage using your Proficiency.\n- Roll with Fear: d10+1 magic damage using your Proficiency.\n- The target's next successful attack deals half damage.\n\nOn a failure, spend a Hope or mark a Stress.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/01_blighting_strike.md",
+      "recall": 1
+    },
+    {
+      "id": "dread-voice-of-dread",
+      "name": "Voice of Dread",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell",
+      "effect": "Speak to a creature you can see, tormenting it with your words, and make a Spellcast Roll against it. On a success, it must mark a Stress and is frozen with terror, temporarily Restrained.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/02_voice_of_dread.md",
+      "recall": 0
+    },
+    {
+      "id": "dread-umbral-veil",
+      "name": "Umbral Veil",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell/Defense",
+      "effect": "Once per rest, mark a Stress to wrap yourself in shadowy energy. Place tokens on this card equal to the Fear in the GM's pool.\n\nAfter an attack roll is made against you, spend any number of tokens to give that result a −1 penalty per token. Clear unspent tokens at the end of the scene.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/03_umbral_veil.md",
+      "recall": 1
+    },
+    {
+      "id": "dread-hideous-retribution",
+      "name": "Hideous Retribution",
+      "domain": "Dread",
+      "level": 2,
+      "type": "Reaction/Spell",
+      "effect": "When an ally within Close range takes damage from a Hexed creature you can see, you can **mark a Stress** to deal them **d6 magic damage** using your Proficiency.\n\nThey gain a **Reaction Roll (16)** to steel themselves from the horror or take an additional **d4 magic damage**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/04_hideous_retribution.md"
+    },
+    {
+      "id": "dread-siphon-essence",
+      "name": "Siphon Essence",
+      "domain": "Dread",
+      "level": 2,
+      "type": "Spell/Healing",
+      "effect": "Make a Spellcast Roll against a target within Very Close range.\n\nOn a success, **once per long rest**, the target takes **d20 magic damage** using your Proficiency. You clear a number of Hit Points equal to **half the number of Hit Points the target marked from this attack**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/05_siphon_essence.md"
+    },
+    {
+      "id": "dread-terrify",
+      "name": "Terrify",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell/Control",
+      "effect": "Make a Spellcast Roll against a target within Far range.\n\nOn a success, the target **marks d4 Stress** and you can choose to:\n- Make the target **run away** from you (Close to Far range away), OR\n- Make the target **fall to the ground in fear**\n\nIf you succeed with Fear, the target becomes **temporarily Vulnerable**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/06_terrify.md"
+    },
+    {
+      "id": "dread-shared-trauma",
+      "name": "Shared Trauma",
+      "domain": "Dread",
+      "level": 3,
+      "type": "Spell/Support",
+      "effect": "You can transfer suffering from one creature to another.\n\nMake a Spellcast Roll against a willing creature within Melee range, marking any number of Hit Points as the result of using a consumable item. You clear an equal number of Hit Points on another willing creature within Melee range.\n\nYou can choose yourself in place of either creature.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/07_shared_trauma.md"
+    },
+    {
+      "id": "dread-chains-of-affliction",
+      "name": "Chains of Affliction",
+      "domain": "Dread",
+      "level": 3,
+      "type": "Spell/Control",
+      "effect": "**Mark 2 Stress** to temporarily **Chain a target** within Close range.\n\nWhen a Chained creature deals damage, the target of their attack **reduces the number of Hit Points they mark by one**.\n\nYou can't have more than one creature Chained at a time.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/08_chains_of_affliction.md"
+    },
+    {
+      "id": "dread-summon-horror",
+      "name": "Summon Horror",
+      "domain": "Dread",
+      "level": 3,
+      "type": "Spell/Summoning",
+      "effect": "Make a Spellcast Roll against a target within Far range. **Spend a Hope** to call forth an otherworldly creature to attack them and deal **d10 magic damage** using your Proficiency.\n\nThe target must succeed on a **Reaction Roll (12)** to steer themselves from the horror or **mark d4 Stress**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/09_summon_horror.md"
+    },
+    {
+      "id": "dread-spectral-mist",
+      "name": "Spectral Mist",
+      "domain": "Dread",
+      "level": 4,
+      "type": "Spell/Utility",
+      "effect": "**Mark a Stress** to summon an eerie mist that turns you and any targets within Close range momentarily incorporeal.\n\nThey can **move through solid objects** and are **immune to physical damage**.\n\nA creature becomes corporeal and can't move through solid objects and they **make an action roll**.\n\nOtherwise, this effect **drops at the end of the scene**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/10_spectral_mist.md"
+    },
+    {
+      "id": "dread-dire-strike",
+      "name": "Dire Strike",
+      "domain": "Dread",
+      "level": 4,
+      "type": "Spell/Damage Amplification",
+      "effect": "After making a successful attack, you can **spend 2 Hope** to double the power from the target.\n\nFor each Hit Point the target marked from this attack, **the GM loses a Fear**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/11_dire_strike.md"
+    },
+    {
+      "id": "dread-darkfire",
+      "name": "Darkfire",
+      "domain": "Dread",
+      "level": 4,
+      "type": "Spell/Area Damage",
+      "effect": "Make a Spellcast Roll against **all adversaries within Close range**.\n\nYou can **spend a Hope** for any you succeed against, and they must make a **Reaction Roll (14)**.\n\n- **On a failure:** They take **d8+6 magic damage** using your Proficiency as they are engulfed in dark fire\n- **On a success:** They take **half damage**",
+      "source": "vault: 20-Daggerheart/Cards/Dread/12_darkfire.md"
+    },
+    {
+      "id": "dread-jump-scare",
+      "name": "Jump Scare",
+      "domain": "Dread",
+      "level": 4,
+      "type": "Spell/Movement",
+      "effect": "When you deal magic damage to a target, you can **mark a Stress** to immediately **teleport into a frightened creature within Melee range** of the target.\n\nWhen you do, they become **Vulnerable** until they mark one or more Hit Points.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/13_jump_scare.md"
+    },
+    {
+      "id": "dread-dread-touched",
+      "name": "Dread-Touched",
+      "domain": "Dread",
+      "level": 5,
+      "type": "Passive/Ability",
+      "effect": "When **4 or more of the domain cards** in your loadout are from the Dread domain, gain the following benefits:\n\n- When you succeed with Fear, you can **mark 2 Stress to prevent the GM from gaining a Fear**\n- When you succeed, when making an action roll, you can **add a +1 bonus to the roll for each Fear token the GM has stored**",
+      "source": "vault: 20-Daggerheart/Cards/Dread/14_dread_touched.md"
+    },
+    {
+      "id": "dread-wall-of-hunger",
+      "name": "Wall of Hunger",
+      "domain": "Dread",
+      "level": 5,
+      "type": "Spell/Barrier",
+      "effect": "Succeed on a **Spellcast Roll (13)** to create a visible wall of necrotic energy in the line between two points within Far range that **lasts until you mark a Hit Point or cast this spell again**.\n\nAny creatures inside the wall when it appears or who try to pass through the wall must **mark 2 Stress**.\n\nThen, make a **Reaction Roll (16)**.\n\n- **On a failure:** They are **temporarily Restrained** by the wall",
+      "source": "vault: 20-Daggerheart/Cards/Dread/15_wall_of_hunger.md"
+    },
+    {
+      "id": "dread-dark-army",
+      "name": "Dark Army",
+      "domain": "Dread",
+      "level": 6,
+      "type": "Spell/Summoning",
+      "effect": "Make a **Spellcast Roll (14)**.\n\n**Once per long rest**, on a success you can summon a group of friends that surround and move with you. **Place 8 tokens on this card**.\n\n- When you deal damage to a target within Very Close range, you can **spend a token to increase it by +1d8**\n- When you take damage, you can **spend a token to reduce it by 1d8**\n- Each time you spend a token, a friend acts on it on your behalf\n- **Spend all tokens from this card on your next rest**",
+      "source": "vault: 20-Daggerheart/Cards/Dread/16_dark_army.md"
+    },
+    {
+      "id": "dread-eldritch-flesh",
+      "name": "Eldritch Flesh",
+      "domain": "Dread",
+      "level": 6,
+      "type": "Passive/Transformation",
+      "effect": "You embody the darkness you have dallied with. When this card is in your loadout:\n\n- **Gain a +1 bonus to your damage thresholds for each Stress you have marked**\n- **When you roll with Fear, you can spend 2 Hope to clear an Armor Slot**",
+      "source": "vault: 20-Daggerheart/Cards/Dread/17_eldritch_flesh.md"
+    },
+    {
+      "id": "dread-damnation",
+      "name": "Damnation",
+      "domain": "Dread",
+      "level": 6,
+      "type": "Spell/Damage",
+      "effect": "Make a **Spellcast Roll** against a target within Far range.\n\nOn a success, **mark any number of Stress** to **roll an equal number of d20s**, dealing magic damage equal to the total result.\n\nIf the target is defeated as a result of this attack, **all adversaries within Far range of the target mark a Stress**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/18_damnation.md"
+    },
+    {
+      "id": "dread-savor-the-anguish",
+      "name": "Savor the Anguish",
+      "domain": "Dread",
+      "level": 7,
+      "type": "Reaction/Ability",
+      "effect": "When an adversary within Close range **marks Stress OR takes Severe damage**, you can **spend a Hope** to:\n\n- **Clear a Stress** on yourself, OR\n- **Force the GM to lose a Fear**",
+      "source": "vault: 20-Daggerheart/Cards/Dread/19_savor_the_anguish.md"
+    },
+    {
+      "id": "dread-invoke-torment",
+      "name": "Invoke Torment",
+      "domain": "Dread",
+      "level": 7,
+      "type": "Passive/Damage Amplification",
+      "effect": "**Targets with all of their Stress marked** take **double Stress damage** from your attacks.\n\nAdditionally, when you **defeat a creature with all of its Stress marked**, you **clear a Stress**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/20_invoke_torment.md"
+    },
+    {
+      "id": "dread-avatar-of-terror",
+      "name": "Avatar of Terror",
+      "domain": "Dread",
+      "level": 7,
+      "type": "Spell/Form",
+      "effect": "**Mark a Stress** to **transform into a creature fueled by fear**.\n\nWhile in this form:\n- Your **damage rolls gain a +1d6 bonus for each Fear the GM has stored**\n- **Gain a Hope when the GM uses a Fear feature** on an adversary within Close range\n\nYou must **spend a Hope to make an action roll** while in this form.\n\nOtherwise, you **drop out of this form**.",
+      "source": "vault: 20-Daggerheart/Cards/Dread/21_avatar_of_terror.md"
+    }
+  ],
+  "note": "Only the card Effect text is kept. The vault files also had 'Mechanics' and 'Notes' sections that were interpretive summaries, not rules text, so they were left out. Blighting Strike, Voice of Dread and Umbral Veil follow Mirela's sheet text, which is treated as canonical."
+}

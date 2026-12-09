@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "name": "Mirela",
+  "pronouns": "she / her",
+  "player": "Michael",
+  "level": 1,
+  "headline": "Aetheris Hedge Witch of the Caio",
+  "classId": "witch",
+  "className": "Witch",
+  "subclassId": "hedge",
+  "subclassName": "Hedge",
+  "domains": [
+    "Sage",
+    "Dread"
+  ],
+  "ancestry": "Aetheris",
+  "community": "Wanderborne",
+  "communityDetail": "Caio",
+  "spellcastTrait": "knowledge",
+  "traits": {
+    "agility": 0,
+    "strength": -1,
+    "finesse": 0,
+    "instinct": 1,
+    "presence": 1,
+    "knowledge": 2
+  },
+  "evasion": 10,
+  "hpSlots": 6,
+  "stressSlots": 6,
+  "hope": 2,
+  "proficiency": 1,
+  "primary": {
+    "name": "Wand",
+    "trait": "Knowledge",
+    "range": "Far",
+    "damage": "d6+1 magic",
+    "feature": "None. One-handed."
+  },
+  "secondary": {
+    "name": "Rune Shield",
+    "trait": "Knowledge",
+    "range": "Melee",
+    "damage": "d4 magic",
+    "feature": "Protective: +1 to your Armor Score.",
+    "armorBonus": 1
+  },
+  "armor": {
+    "name": "Mage Robes",
+    "base": [
+      4,
+      10
+    ],
+    "score": 2,
+    "feature": "Enchanted: add your Spellcast trait (Knowledge +2) to your damage thresholds.",
+    "thresholdBonus": "spellcast"
+  },
+  "experiences": [
+    {
+      "name": "Reader of Signs",
+      "mod": 2,
+      "note": "Tarot first, plus other folk divination: omens, signs, reading people. Pairs with Instinct and Presence.",
+      "short": "tarot first, plus other folk divination"
+    },
+    {
+      "name": "Lore of the Night",
+      "mod": 2,
+      "note": "Monsters, superstition and the old gods. Pairs with Knowledge.",
+      "short": "learned the hard way"
+    }
+  ],
+  "heritageFeatures": [
+    {
+      "name": "Hallowed Aura",
+      "text": "Once per long rest, when an ally within Close range rolls with Fear, change it into a roll with Hope.",
+      "used": true
+    },
+    {
+      "name": "Celestial Wings",
+      "text": "You can fly. Once per scene while flying, spend a Hope instead of marking an Armor Slot. Kept hidden under robes and cloak."
+    }
+  ],
+  "communityFeatures": [
+    {
+      "name": "Nomadic Pack",
+      "text": "Once per session, spend a Hope to produce a useful mundane item.",
+      "sessionBox": true
+    }
+  ],
+  "gold": "10",
+  "goldUnit": "GP",
+  "goldNote": "House rule: flat gold. 1 handful = 10 gp.",
+  "inventory": [
+    "Torch",
+    "50 feet of rope",
+    "Basic supplies",
+    "Minor Health Potion · clear 1d4 HP (+1 with Herbal Remedies)",
+    "Pendant · class item. A protection charm woven by the child she saved. Talisman vessel.",
+    "Tarot deck · craft tool",
+    "Nomadic Pack · once per session, spend a Hope for a useful mundane item"
+  ],
+  "classFeatures": [
+    {
+      "id": "hex",
+      "name": "Hex",
+      "kind": "class",
+      "text": "Mark a Stress to temporarily Hex a target within Far range. While Hexed, it takes a penalty to its damage rolls and Difficulty equal to your tier. You can Hex a number of creatures up to your Spellcast trait.",
+      "tracker": "hex"
+    },
+    {
+      "id": "witchs-charm",
+      "name": "Witch's Charm",
+      "kind": "hope",
+      "text": "When you or an ally within Far range fails an action roll, spend 3 Hope to change it into a success with Fear."
+    },
+    {
+      "id": "commune",
+      "name": "Commune",
+      "kind": "class",
+      "text": "Once per long rest, in a calm moment, commune with an ancestor, deity, spirit or other otherworldly being. Ask a question, then roll your Spellcast trait in d6 and choose one result.",
+      "used": true,
+      "table": [
+        [
+          "1–3",
+          "You taste, smell or feel a sensation relevant to the answer."
+        ],
+        [
+          "4–5",
+          "You hear sounds or see a vision relevant to the answer."
+        ],
+        [
+          "6",
+          "You experience a scene relevant to the answer as if you were there."
+        ]
+      ]
+    }
+  ],
+  "subclassFeatures": [
+    {
+      "id": "herbal-remedies",
+      "name": "Herbal Remedies",
+      "text": "When you or an ally in the scene clears 1 or more HP or Stress by using a consumable, increase the number cleared by 1."
+    },
+    {
+      "id": "enchanted-talisman",
+      "name": "Enchanted Talisman",
+      "text": "Once per rest, imbue a small item with protective essence. Spend any number of Hope to place that many tokens on it. When the holder takes damage, spend a token to mark 1 fewer HP. Clear all tokens on a rest.",
+      "tokens": true
+    }
+  ],
+  "laterUnlocks": [
+    {
+      "id": "walk-between-worlds",
+      "name": "Walk Between Worlds",
+      "level": 5,
+      "text": "In a moment of calm, make a Spellcast Roll (13). Once per rest on a success, mark a Stress to step beyond the veil of death and converse with nearby spirits. Place tokens equal to your Spellcast trait; remove one each time a spirit answers a question. When the last is gone, or the scene ends, you return to the Mortal Realm where you left."
+    },
+    {
+      "id": "vexing-malison",
+      "name": "Vexing Malison",
+      "level": 5,
+      "text": "You have advantage on attacks against Hexed creatures."
+    },
+    {
+      "id": "circle-of-power",
+      "name": "Circle of Power",
+      "level": 8,
+      "text": "Once per rest, mark a circle outlining a Very Close area around you and place tokens equal to your Spellcast trait. Within it, you and your allies gain +2 to damage thresholds, attack rolls and Evasion. Remove a token each time you or an ally in the circle makes an action roll or evades an attack. It lasts until the last token is gone or you leave."
+    }
+  ],
+  "domainCards": [
+    {
+      "id": "dread-blighting-strike",
+      "name": "Blighting Strike",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell",
+      "effect": "Make a Spellcast Roll against a target within Far range. On a success:\n- Roll with Hope: d6+1 magic damage using your Proficiency.\n- Roll with Fear: d10+1 magic damage using your Proficiency.\n- The target's next successful attack deals half damage.\n\nOn a failure, spend a Hope or mark a Stress.",
+      "recall": 1,
+      "loadout": true
+    },
+    {
+      "id": "sage-vicious-entangle",
+      "name": "Vicious Entangle",
+      "domain": "Sage",
+      "level": 1,
+      "type": "Spell",
+      "recall": 1,
+      "effect": "Make a Spellcast Roll against a target within Far range. On a success, roots and vines burst from the ground, dealing 1d8+1 physical damage and temporarily Restraining the target.\n\nOn a success, you can spend a Hope to Restrain another adversary within Very Close range of the target.",
+      "loadout": true
+    },
+    {
+      "id": "dread-voice-of-dread",
+      "name": "Voice of Dread",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell",
+      "effect": "Speak to a creature you can see, tormenting it with your words, and make a Spellcast Roll against it. On a success, it must mark a Stress and is frozen with terror, temporarily Restrained.",
+      "recall": 0,
+      "loadout": true
+    },
+    {
+      "id": "dread-umbral-veil",
+      "name": "Umbral Veil",
+      "domain": "Dread",
+      "level": 1,
+      "type": "Spell/Defense",
+      "effect": "Once per rest, mark a Stress to wrap yourself in shadowy energy. Place tokens on this card equal to the Fear in the GM's pool.\n\nAfter an attack roll is made against you, spend any number of tokens to give that result a −1 penalty per token. Clear unspent tokens at the end of the scene.",
+      "recall": 1,
+      "loadout": true
+    },
+    {
+      "id": "sage-gifted-tracker",
+      "name": "Gifted Tracker",
+      "domain": "Sage",
+      "level": 1,
+      "type": "Ability",
+      "recall": 0,
+      "effect": "While tracking a creature or group by the signs of its passage, spend any number of Hope and ask the GM that many of these:\n- Which direction did they go?\n- How long ago did they pass?\n- What were they doing here?\n- How many were there?\n\nAgainst creatures you've tracked this way, gain +1 Evasion.",
+      "loadout": true
+    },
+    {
+      "id": "sage-natures-tongue",
+      "name": "Nature's Tongue",
+      "domain": "Sage",
+      "level": 1,
+      "type": "Ability",
+      "recall": 0,
+      "effect": "You can speak the language of the natural world. To talk with nearby plants and animals, make an Instinct Roll (12). On a success, they share what they know. On a roll with Fear, their knowledge may be limited or come at a cost.\n\nBefore a Spellcast Roll in a natural environment, you can spend a Hope for a +2 bonus.",
+      "loadout": false
+    }
+  ],
+  "cardNote": "Under consideration for level 2",
+  "backup": {
+    "title": "If Human instead",
+    "features": [
+      {
+        "name": "High Stamina",
+        "text": "One extra Stress slot at creation (7 total)."
+      },
+      {
+        "name": "Adaptability",
+        "text": "When you fail a roll that used an Experience, mark a Stress to reroll it."
+      }
+    ],
+    "note": "Swaps out Hallowed Aura and Celestial Wings. Nothing else changes."
+  },
+  "armory": [
+    {
+      "item": "Runelock Pistol",
+      "slot": "Primary",
+      "stats": "Knowledge · Far · d6+3 magic · one-handed. Reloading: after an attack roll a d6; on a 1, mark a Stress to reload before firing again.",
+      "note": "+2 damage over the Wand, at a small Stress risk."
+    },
+    {
+      "item": "Hallowed Shield",
+      "slot": "Secondary",
+      "stats": "Instinct · Melee · d4 magic · one-handed. Resonant: a critical success on a primary weapon attack gains an extra Hope.",
+      "note": "Uses Instinct +1. No Armor Score bonus."
+    },
+    {
+      "item": "Chain Whip",
+      "slot": "Secondary",
+      "stats": "Presence · Very Close · d6+1 physical · one-handed. Hooked: on a hit, pull the target into Melee range.",
+      "note": "Presence +1. Reach without standing in Melee."
+    },
+    {
+      "item": "Wooden Stake",
+      "slot": "Secondary",
+      "stats": "Strength · Melee · d8 physical · one-handed. Paired: bonus to primary weapon damage equal to 1 + your tier against targets in Melee.",
+      "note": "Strength −1 makes it a poor fit."
+    },
+    {
+      "item": "Coffinwood Armor",
+      "slot": "",
+      "stats": "Base 4 / 10, score 3. Splintering: add your unmarked Armor Slots to your damage thresholds.",
+      "note": "5 / 11 at level 1, up to 9 / 15 with all 4 slots unmarked (Rune Shield included)."
+    },
+    {
+      "item": "Leather Longcoat",
+      "slot": "",
+      "stats": "Base 5 / 12, score 3. Quiet: +2 to rolls to move silently.",
+      "note": "6 / 13, Armor Score 4 with the Rune Shield."
+    },
+    {
+      "item": "Silverweave Armor",
+      "slot": "",
+      "stats": "Base 5 / 11, score 3. Warded: reduce incoming magic damage by your Armor Score before thresholds.",
+      "note": "6 / 12, Armor Score 4 with the Rune Shield."
+    }
+  ],
+  "armoryNote": "Andalurian gear from the Session Zero deck. Mage Robes (7 / 13, Armor Score 3 with the Rune Shield) stay her default.",
+  "quickRefNote": "Guard Knowledge +2 against scars. Dashed Hex circles on page 1 open as it rises.",
+  "description": [
+    [
+      "Eyes",
+      "honey gold"
+    ],
+    [
+      "Hair",
+      "long, glossy, black"
+    ],
+    [
+      "Skin",
+      "medium tan"
+    ],
+    [
+      "Build",
+      "athletic, average curves"
+    ],
+    [
+      "Halo",
+      "barely visible"
+    ],
+    [
+      "Wings",
+      "feathered, black and raven-like, sized for a medium-sized person, set on the upper back, with the lowest feathers reaching her calves. They stay hidden. In plain clothes they show, so she stays in her Mage Robes and keeps cloaked most of the time. She avoids shared sleeping space and pays extra for privacy."
+    ],
+    [
+      "Clothes",
+      "bright orange, gold and red, kept for private moments and trusted company"
+    ],
+    [
+      "Attitude",
+      "reserved until she is comfortable, then chatty. Very protective of those around her"
+    ]
+  ],
+  "summary": "Mirela, an Aetheris Hedge Witch of the Caio. She read tarot for coin on the roads of Andaluria with a trading caravan, until a monster destroyed it in a single night. She was away, sheltered by a kind older couple who insisted she stay and then vanished. At dawn she found the wagons wrecked and the horses' throats slit but not eaten, which told her the killer was intelligent. That night her cards had shown a warning, then a blessing, then another warning, and she put them away, blaming her own mind. She now studies the lore of the night and hunts in search of vengeance.",
+  "background": [
+    [
+      "The caravan",
+      "A Caio caravan selling trade goods and services to anyone with the need and coin, travelling the roads between Andaluria's cities. It was attacked on the road between two of them. Mirela's tarot readings were one of its services."
+    ],
+    [
+      "The night",
+      "Restless for reasons she could never explain, Mirela walked the bank of a nearby stream and found a small cottage. Knowing how some Andalurians feel about the Caio, she approached warily, but an older couple welcomed her in. They would not let her leave that night and would say only monster reports. Sensing no malice, she stayed. While she slept, the caravan was destroyed.\nIn the morning she found the camp strewn with viscera and blood, the wagons wrecked beyond repair, and the horses' throats slit. The couple were gone before she could tell them."
+    ],
+    [
+      "The cards",
+      "Before the attack she drew an ominous reading, then a blessing, then another ominous one. Repeated readings gave the same 50/50 answer, so she decided the cards reflected her own chaotic mind and put them away."
+    ],
+    [
+      "The hunt",
+      "No ordinary monster did this. The horses were killed, not eaten, so it was intelligent. She wanted vengeance, and so began her studies."
+    ],
+    [
+      "The child and the pendant",
+      "Later, while hunting, she saved a child. The child wove her a protection charm, which she wears as a pendant. The child was safe in their village with their parents when she left."
+    ]
+  ],
+  "threads": [
+    "The monster's identity is up to the GM.",
+    "What made her restless that night: chance, an omen, or something tied to her halo?",
+    "The older couple: how did they know, and what happened to them?",
+    "Why a blessing sat between two warnings in the spread.",
+    "Black, raven-like wings could be read very differently by the Church if she is ever discovered."
+  ],
+  "connections": [
+    "What unique ritual or practice have I taught you that we now perform together?",
+    "I once appeared to you in a dream and shared a vision of the future. What did I tell you?",
+    "What do I typically come to you for advice about?"
+  ],
+  "stillToWrite": [
+    "Who from her community feared her craft? What rumor did they spread, and what truth did it contain?",
+    "Her magic once opened a door best left closed. Who or what was on the other side?",
+    "Someone she loved who believes in the Golden Eminence turned against her. (Session Zero question)",
+    "The child's name and village (optional)"
+  ],
+  "tableRules": [
+    "Gold is flat gp, not Daggerheart handfuls. 1 handful = 10 gp.",
+    "Scars shift a trait point. Protect Knowledge +2.",
+    "Tag Team costs 3 Hope total: 2 for the leader, 1 for the partner.",
+    "Super Crits: double 12s add a bonus damage die beyond a normal crit.",
+    "Final Act: a Witch-specific death move is worth drafting with the GM."
+  ],
+  "settingId": "andaluria",
+  "footerLabel": "Dark Heart of Andaluria",
+  "notes": ""
+}

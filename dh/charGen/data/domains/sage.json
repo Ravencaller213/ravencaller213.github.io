@@ -1,0 +1,36 @@
+{
+  "domain": "Sage",
+  "status": "Only the cards on Mirela's sheet are transcribed. Add more as needed.",
+  "cards": [
+    {
+      "id": "sage-vicious-entangle",
+      "name": "Vicious Entangle",
+      "domain": "Sage",
+      "level": 1,
+      "type": "Spell",
+      "recall": 1,
+      "effect": "Make a Spellcast Roll against a target within Far range. On a success, roots and vines burst from the ground, dealing 1d8+1 physical damage and temporarily Restraining the target.\n\nOn a success, you can spend a Hope to Restrain another adversary within Very Close range of the target.",
+      "source": "Mirela's sheet"
+    },
+    {
+      "id": "sage-gifted-tracker",
+      "name": "Gifted Tracker",
+      "domain": "Sage",
+      "level": 1,
+      "type": "Ability",
+      "recall": 0,
+      "effect": "While tracking a creature or group by the signs of its passage, spend any number of Hope and ask the GM that many of these:\n- Which direction did they go?\n- How long ago did they pass?\n- What were they doing here?\n- How many were there?\n\nAgainst creatures you've tracked this way, gain +1 Evasion.",
+      "source": "Mirela's sheet"
+    },
+    {
+      "id": "sage-natures-tongue",
+      "name": "Nature's Tongue",
+      "domain": "Sage",
+      "level": 1,
+      "type": "Ability",
+      "recall": 0,
+      "effect": "You can speak the language of the natural world. To talk with nearby plants and animals, make an Instinct Roll (12). On a success, they share what they know. On a roll with Fear, their knowledge may be limited or come at a cost.\n\nBefore a Spellcast Roll in a natural environment, you can spend a Hope for a +2 bonus.",
+      "source": "Mirela's sheet"
+    }
+  ]
+}

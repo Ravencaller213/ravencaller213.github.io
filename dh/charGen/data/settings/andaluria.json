@@ -1,0 +1,131 @@
+{
+  "id": "andaluria",
+  "name": "Dark Heart of Andaluria",
+  "tagline": "As the nights grow long in a land of rich wine and ancient superstitions, a band of monster hunters battles the creatures that stalk the shadows.",
+  "credit": "Dark Heart of Andaluria is a Daggerheart campaign frame by Carlos Cisco, Rue Dickey, Rowan Hall, and Rob Hebert (Darrington Press). Transcribed from the player primer.",
+  "sheetFooter": "Dark Heart of Andaluria",
+  "communityNotes": {
+    "Freeborne": {
+      "text": "The uprising that deposed the emperor was a formative event in the history of Andaluria. Members of these communities strongly distrust anything connected to the emperor and eye most nobles with suspicion.",
+      "questions": [
+        "Your family lore tells of a relative who acted heroically during the rebellion against the emperor. What did they do that fills you with pride, and how has it shaped your idea of what a “hero” really is?",
+        "You’ve heard rumors that an influential figure has been operating behind the scenes to reestablish the empire and take the crown for themself. Who are they, and from what institution do they draw their power?",
+        "You have a small, private act of rebellion you regularly perform to remind you of your freedom. What is it, and how long have you been doing it?"
+      ]
+    },
+    "Hearthborne": {
+      "text": "Away from the petty politics of the capital, many Andalurians lead steady, wholesome lives laboring in the fields or farming the upper reaches of the Serracorte. Recent attacks have made many hearthborne communities more wary of outsiders.",
+      "questions": [
+        "While most of your community’s important celebrations are marked by joy and exuberance, one ritual is distinctly somber and reserved. What is it, and why is it so meaningful to you?",
+        "Someone in your community disappeared without a trace. What do people say happened to them?",
+        "You carry with you something that reminds you of home and hearth, bringing comfort and banishing fear in time of need. What is it?"
+      ]
+    },
+    "Highborne": {
+      "text": "The highest social sphere of Jesaña is occupied by the ruling council and their families, plus nobles and wealthy merchant families. Outside the city, wealth is measured in land.",
+      "questions": [
+        "What is your community’s most prized possession, and what has been sacrificed to keep it?",
+        "How did your family earn its wealth or reputation? Does it fill you with pride or shame?",
+        "You harbor a dark secret that could ruin your family. What is it and what could convince you to reveal it to outsiders?"
+      ]
+    },
+    "Loreborne": {
+      "text": "Andaluria is a land where secrets abound and hidden knowledge is a powerful weapon against monsters both magical and mundane.",
+      "questions": [
+        "What rumor have you heard about the resurgence of monsters in Andaluria, and how do you plan to test it?",
+        "You have been tasked with finding hidden information about an important figure. Who is your target, and why would you risk everything to learn this knowledge?",
+        "Your community has a specific code they use to test one another before sharing information. What is it, and why is it used?"
+      ]
+    },
+    "Orderborne": {
+      "text": "Many orderborne characters are adherents or clergy of the Church of the Golden Eminence, the most strictly hierarchical institution in Andaluria. The monster uptick is calling lost members back, and Archbishop Veyra’s harsh ideology with them.",
+      "questions": [
+        "You practice a daily ritual that outsiders view as vapid or nonsensical but you believe is essential. What is it?",
+        "Your faith was once shaken when you witnessed another member of your community break one of its tenets without consequence. Why do you think they got away with it?",
+        "You care very much about someone who doesn’t share your beliefs. Who are they, and what punishment are you terrified will befall them?"
+      ]
+    },
+    "Wanderborne": {
+      "text": "The Caio are the most prominent wanderborne community in Andaluria. Many caravan throughout the region as the seasons change and their herds cycle between grazing patches. Wanderborne characters can also come from outside Andaluria.",
+      "questions": [
+        "What one item do you never begin a journey without?",
+        "You came to Andaluria from a far-off place. Why did you leave and what drew you here?",
+        "Which waypoint on your annual circuit do you always wish your people could linger at?"
+      ]
+    }
+  },
+  "ancestryNotes": {
+    "Aetheris": "In Andaluria, aetheris and infernis can be born to any family regardless of parents’ ancestry. Many church adherents believe the birth of an aetheris is a divine blessing; some zealots view infernis as ill omens.",
+    "Infernis": "In Andaluria, aetheris and infernis can be born to any family regardless of parents’ ancestry. Many church adherents believe the birth of an aetheris is a divine blessing; some zealots view infernis as ill omens.",
+    "Clank": "The first clanks in Andaluria were humble wood and iron machines built to toil in vineyards. Today, noble houses commission exquisite porcelain or brass models with gemstone inlays.",
+    "Elf": "Elves of Andaluria embody the land’s flora, recalling gnarled grapevines, hardy shrubs, and pale ash trees that cling to volcanic soil."
+  },
+  "classNotes": {
+    "Bard": {
+      "text": "Bards are beloved in Andaluria as the keepers of songs, tales, and folk wisdom, the knowledge of which can help people protect themselves from terrors of the dark.",
+      "questions": ["What song, tale, or superstition do you never tire of sharing?", "You know one song or story you never share publicly. What is it, and why do you keep it secret?"]
+    },
+    "Guardian": {
+      "text": "Guardians stand beside rangers, the hammer to their spear, wielding specialized arms and brutal methods against creatures that don’t die easily.",
+      "questions": ["What creature of the night are you sworn to destroy—and why?", "Someone’s face, twisted in terror, is seared into your memory. Who is it, and why can’t you forget this moment?"]
+    },
+    "Ranger": {
+      "text": "The first monster hunters in Andaluria were rangers, trained to track and kill the unnatural. Many dedicate themselves to a single type of quarry.",
+      "questions": ["What creature of the night are you sworn to destroy—and why?", "Someone’s face, twisted in terror, is seared into your memory. Who is it, and why can’t you forget this moment?"]
+    },
+    "Seraph": {
+      "text": "Most Andalurian seraphs channel the radiant essence of the Golden Eminence. Think about how your character views the institution of the church, or its current leadership.",
+      "questions": ["Your display of power once converted a group of people to the Church of the Golden Eminence. What did you do, and who did you inspire to believe?", "You harbor a secret doubt about your professed faith. What is it, and what do you believe will happen if it’s revealed?"]
+    },
+    "Witch": {
+      "text": "Official church canon says pacts and relationships with otherworldly entities are sinful. To many Andalurians, consorting with such beings is a matter of survival, so witches in church-dominated areas often work in secret, while those where folk traditions prevail enjoy increased status.",
+      "questions": ["Someone you love who believes in the power of the Golden Eminence once turned against you. Who was it, and what happened?", "You use your magic to perform a service for members of your community. What do you do, and who taught you this skill?"]
+    },
+    "Warlock": {
+      "text": "Official church canon says pacts and relationships with otherworldly entities are sinful. To many Andalurians, consorting with such beings is a matter of survival.",
+      "questions": ["Someone you love who believes in the power of the Golden Eminence once turned against you. Who was it, and what happened?", "You use your magic to perform a service for members of your community. What do you do, and who taught you this skill?"]
+    }
+  },
+  "equipment": {
+    "intro": "Andalurians have a long tradition of hunting monsters, and they’ve developed specialized equipment over generations. Encourage players to reflavor any of the standard equipment and loot for the genre.",
+    "primaryWeapons": [
+      { "name": "Blessed Brass Knuckles", "trait": "Strength", "range": "Melee", "dice": ["d8+1", "d8+4", "d8+7", "d8+10"], "type": "mag", "burden": "One-Handed", "feature": "" },
+      { "name": "Golden Eminence Longsword", "trait": "Strength", "range": "Melee", "dice": ["d10+1", "d10+4", "d10+7", "d10+10"], "type": "mag", "burden": "Two-Handed", "feature": "Holy Fire: Undead and infernal take an additional d6 damage per tier." },
+      { "name": "Holy Shotgun", "trait": "Agility", "range": "Very Close", "dice": ["d6+2", "d6+5", "d6+8", "d6+11"], "type": "mag", "burden": "Two-Handed", "feature": "Scattershot: When you make an attack, target all creatures in front of you within range." },
+      { "name": "Repeating Crossbow", "trait": "Finesse", "range": "Far", "dice": ["d6+2", "d6+5", "d6+8", "d6+11"], "type": "phy", "burden": "Two-Handed", "feature": "Quick: When you make an attack, you can mark a Stress to target another creature within range." }
+    ],
+    "secondaryWeapons": [
+      { "name": "Wooden Stake", "trait": "Strength", "range": "Melee", "dice": ["d8", "d8+2", "d8+4", "d8+6"], "type": "phy", "burden": "One-Handed", "feature": "Paired: Gain a bonus equal to 1 + your tier to primary weapon damage to targets within Melee range." },
+      { "name": "Hallowed Shield", "trait": "Instinct", "range": "Melee", "dice": ["d4", "d4+2", "d4+4", "d4+6"], "type": "mag", "burden": "One-Handed", "feature": "Resonant: When you critically succeed on a primary weapon attack, you gain an additional Hope." },
+      { "name": "Chain Whip", "trait": "Presence", "range": "Very Close", "dice": ["d6+1", "d6+3", "d6+5", "d6+7"], "type": "phy", "burden": "One-Handed", "feature": "Hooked: On a successful attack, you can pull the target into Melee range." }
+    ],
+    "armor": [
+      { "name": "Coffinwood Armor", "thresholds": [[4, 10], [6, 15], [8, 22], [10, 31]], "score": [3, 4, 5, 6], "feature": "Splintering: Gain a bonus to your damage thresholds equal to your unmarked Armor Slots." },
+      { "name": "Leather Longcoat", "thresholds": [[5, 12], [8, 18], [10, 25], [12, 34]], "score": [3, 4, 5, 6], "feature": "Quiet: Gain a +2 bonus to rolls you make to move silently." },
+      { "name": "Silverweave Armor", "thresholds": [[5, 11], [7, 16], [9, 23], [11, 32]], "score": [3, 4, 5, 6], "feature": "Warded: You reduce incoming magic damage by your Armor Score before applying it to your damage thresholds." }
+    ]
+  },
+  "groupQuestions": [
+    "You once fought a monster together and one of you nearly died. Who saved them, and what scar, physical or otherwise, remains from that night?",
+    "Who in Jesaña (a noble, a guild, or even the council) claims you owe them a debt?",
+    "What local ward, charm, or ritual do you all believe in, even if others dismiss it as peasant nonsense?",
+    "What festival or celebration did you all attend together in the past, and what happened there that still lingers between you?",
+    "Which of the ruling families has taken an interest in your group and why? Do they see you as useful pawns, dangerous meddlers, or future allies?",
+    "How does the church regard your party? Are you wayward souls to bring back into the fold, heretics to be watched, or necessary protectors of the people?"
+  ],
+  "rumorQuestions": [
+    "Someone in your community disappeared without a trace. What do people say happened to them?",
+    "You harbor a dark secret that could ruin your family. What is it, and what could convince you to reveal it to outsiders?",
+    "What is your community’s most prized possession, and what has been rumored to be sacrificed to keep it?",
+    "What rumor have you heard about the resurgence of monsters in Andaluria, and how do you plan to test it?",
+    "You’ve heard rumors that an influential figure has been operating behind the scenes to reestablish the empire and take the crown for themself. Who are they, and from what institution do they draw their power?"
+  ],
+  "playerPrinciples": [
+    { "name": "Be the Hero", "text": "Ultimately, it’s up to you to protect the innocent and defeat evil." },
+    { "name": "Confront Darkness in Whatever Form It Takes", "text": "Hunt down darkness of every kind, mortal and monster alike." },
+    { "name": "Embrace the Unknown", "text": "Your greatest weapons will often be ancient legends, strange superstitions, dark omens, and esoteric rituals." },
+    { "name": "Be Proactive", "text": "Once your party picks up a case, it’s up to you to run down leads." },
+    { "name": "Put Your Heads Together", "text": "Gather scattered clues, regroup, and compare notes." },
+    { "name": "Weigh Every Bargain", "text": "Power and survival often come at a cost. Choose carefully what you’re willing to pay." }
+  ]
+}

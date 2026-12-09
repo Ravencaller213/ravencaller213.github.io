@@ -1,0 +1,263 @@
+{
+  "id": "witch",
+  "name": "Witch",
+  "status": "Homebrew/playtest. Features follow Mirela's sheet (canonical over the vault note).",
+  "source": "vault: 20-Daggerheart/Classes/Witch.md",
+  "overview": "As a witch, you weave together the mysterious powers of earth, sky, and spirit to craft protective charms and hex your enemies.",
+  "domains": [
+    "Dread",
+    "Sage"
+  ],
+  "startingStats": {
+    "evasion": 10,
+    "hp": 6
+  },
+  "suggestedTraits": {
+    "agility": 0,
+    "strength": -1,
+    "finesse": 0,
+    "instinct": 2,
+    "presence": 1,
+    "knowledge": 1
+  },
+  "traitArray": [
+    2,
+    1,
+    1,
+    0,
+    0,
+    -1
+  ],
+  "classFeatures": [
+    {
+      "id": "hex",
+      "name": "Hex",
+      "kind": "class",
+      "text": "Mark a Stress to temporarily Hex a target within Far range. While Hexed, it takes a penalty to its damage rolls and Difficulty equal to your tier. You can Hex a number of creatures up to your Spellcast trait.",
+      "tracker": "hex"
+    },
+    {
+      "id": "witchs-charm",
+      "name": "Witch's Charm",
+      "kind": "hope",
+      "text": "When you or an ally within Far range fails an action roll, spend 3 Hope to change it into a success with Fear."
+    },
+    {
+      "id": "commune",
+      "name": "Commune",
+      "kind": "class",
+      "text": "Once per long rest, in a calm moment, commune with an ancestor, deity, spirit or other otherworldly being. Ask a question, then roll your Spellcast trait in d6 and choose one result.",
+      "used": true,
+      "table": [
+        [
+          "1–3",
+          "You taste, smell or feel a sensation relevant to the answer."
+        ],
+        [
+          "4–5",
+          "You hear sounds or see a vision relevant to the answer."
+        ],
+        [
+          "6",
+          "You experience a scene relevant to the answer as if you were there."
+        ]
+      ]
+    }
+  ],
+  "subclasses": [
+    {
+      "id": "hedge",
+      "name": "Hedge Witch",
+      "domains": [
+        "Dread",
+        "Sage"
+      ],
+      "spellcastTrait": "knowledge",
+      "foundation": [
+        {
+          "id": "herbal-remedies",
+          "name": "Herbal Remedies",
+          "text": "When you or an ally in the scene clears 1 or more HP or Stress by using a consumable, increase the number cleared by 1."
+        },
+        {
+          "id": "enchanted-talisman",
+          "name": "Enchanted Talisman",
+          "text": "Once per rest, imbue a small item with protective essence. Spend any number of Hope to place that many tokens on it. When the holder takes damage, spend a token to mark 1 fewer HP. Clear all tokens on a rest.",
+          "tokens": true
+        }
+      ],
+      "specialization": [
+        {
+          "id": "walk-between-worlds",
+          "name": "Walk Between Worlds",
+          "level": 5,
+          "text": "In a moment of calm, make a Spellcast Roll (13). Once per rest on a success, mark a Stress to step beyond the veil of death and converse with nearby spirits. Place tokens equal to your Spellcast trait; remove one each time a spirit answers a question. When the last is gone, or the scene ends, you return to the Mortal Realm where you left."
+        },
+        {
+          "id": "vexing-malison",
+          "name": "Vexing Malison",
+          "level": 5,
+          "text": "You have advantage on attacks against Hexed creatures."
+        }
+      ],
+      "mastery": [
+        {
+          "id": "circle-of-power",
+          "name": "Circle of Power",
+          "level": 8,
+          "text": "Once per rest, mark a circle outlining a Very Close area around you and place tokens equal to your Spellcast trait. Within it, you and your allies gain +2 to damage thresholds, attack rolls and Evasion. Remove a token each time you or an ally in the circle makes an action roll or evades an attack. It lasts until the last token is gone or you leave."
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "name": "Moon Witch",
+      "domains": [
+        "Dread",
+        "Sage"
+      ],
+      "spellcastTrait": "instinct",
+      "foundation": [
+        {
+          "id": "nights-glamour",
+          "name": "Night's Glamour",
+          "text": "Mark a Stress to glamour yourself in a magical facade that lasts until you break it. While glamoured, you can disguise yourself to look like any creature of your approximate size that you've seen, or enhance your own appearance and gain advantage on Presence Rolls that leverage this change."
+        }
+      ],
+      "specialization": [
+        {
+          "id": "moonbeam",
+          "name": "Moonbeam",
+          "text": "Once per session, you can conjure a column of moonlight that illuminates the area within Close range until the end of the scene. While bathed in moonlight, you and any allies gain a +1 bonus to Spellcast rolls and advantage on rolls to see through illusions."
+        },
+        {
+          "id": "ire-of-pale-light",
+          "name": "Ire of Pale Light",
+          "text": "When a Hexed creature within Far range fails an attack roll, they must mark a Stress."
+        }
+      ],
+      "mastery": [
+        {
+          "id": "lunar-phases",
+          "name": "Lunar Phases",
+          "text": "Your spirit ebbs and flows like the phases of the moon. At the beginning of each session, roll d4 and gain the matching effect until the end of the session.",
+          "details": [
+            "1 New Moon: spend a Hope to reduce Minor damage to None.",
+            "2 Waxing: gain +2 bonus to your damage rolls.",
+            "3 Full: gain +2 bonus to your damage thresholds.",
+            "4 Waning: gain +1 bonus to your Evasion."
+          ]
+        }
+      ]
+    }
+  ],
+  "domainCards": {
+    "startingCount": 2,
+    "note": "Choose 2 domain cards at creation, from Dread and/or Sage. Level 2+: +1 card; Level 5+: +1 card; Level 8+: +1 card. Max 7 cards of your level or lower at Tier 2 and above."
+  },
+  "equipment": {
+    "weapons": [
+      {
+        "name": "Dualstaff",
+        "trait": "Instinct",
+        "range": "Far",
+        "damage": "d6+3 mag",
+        "burden": "Two-Handed"
+      }
+    ],
+    "armor": [
+      {
+        "name": "Gambeson",
+        "thresholds": [
+          5,
+          11
+        ],
+        "score": 3,
+        "feature": "Flexible: +1 to Evasion"
+      }
+    ],
+    "inventory": {
+      "fixed": [
+        "A torch",
+        "50 feet of rope",
+        "Basic supplies",
+        "A handful of gold"
+      ],
+      "choices": [
+        {
+          "pick": 1,
+          "options": [
+            "Minor Health Potion",
+            "Minor Stamina Potion"
+          ]
+        },
+        {
+          "pick": 1,
+          "options": [
+            "A small, harmless pet",
+            "A talking skull"
+          ]
+        },
+        {
+          "pick": 1,
+          "prompt": "Choose what you use for your craft",
+          "freeText": true,
+          "examples": [
+            "Handwritten journal",
+            "Runestones",
+            "Tarot cards",
+            "Bone dice"
+          ]
+        }
+      ]
+    }
+  },
+  "creationSteps": [
+    "Choose subclass: Hedge or Moon",
+    "Assign traits: distribute +2, +1, +1, 0, 0, -1 across the six traits",
+    "Select heritage: ancestry and community",
+    "Record HP and Evasion",
+    "Choose 2 domain cards from Dread and/or Sage",
+    "Pick equipment",
+    "Create two starting Experiences at +2",
+    "Answer background questions"
+  ],
+  "backgroundQuestions": [
+    "How did you first discover your affinity for magical craft?",
+    "You once used your power to help someone in a dire situation. Who were they and why did they come to you?",
+    "Your magic once opened a door best left closed. Who or what was on the other side?",
+    "What about my magical practice makes you most ill at ease?",
+    "I once appeared to you in a dream and shared a vision of the future. What did I tell you?",
+    "Why do you come to me for advice?"
+  ],
+  "leveling": [
+    {
+      "levels": "1",
+      "tier": 1,
+      "hp": 6,
+      "evasion": 10,
+      "bonus": null
+    },
+    {
+      "levels": "2-4",
+      "tier": 2,
+      "hp": "+1",
+      "evasion": "+0",
+      "bonus": "+1 Proficiency"
+    },
+    {
+      "levels": "5-7",
+      "tier": 3,
+      "hp": "+1",
+      "evasion": "+0",
+      "bonus": "+1 Proficiency"
+    },
+    {
+      "levels": "8-10",
+      "tier": 4,
+      "hp": "+1",
+      "evasion": "+0",
+      "bonus": "+1 Proficiency"
+    }
+  ]
+}
